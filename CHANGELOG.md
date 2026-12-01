@@ -1,5 +1,7 @@
 # Unreleased
 
+# 2.1.1 (2026-12-01)
+
 ## Fixes
 
 - An official extension installed in editable mode, then installed from
@@ -8,6 +10,9 @@
   fingerprint, so there is nothing to compare: the build installed now is
   recorded instead. Two different fingerprints at the same version are
   still refused.
+
+* fix(cli): an editable build of an official extension is not a changed build (4f3b160a)
+* docs(security): 2.1 is the current line, 2.0 goes to maintenance (95c5bac4)
 
 # 2.1.0 (2026-11-23)
 
