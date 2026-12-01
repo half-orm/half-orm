@@ -1575,7 +1575,7 @@ via the <code>Fkeys</code> class attribute and use them to navigate between tabl
 compose JOIN conditions.</p>
 <p>Two usage patterns:</p>
 <ul>
-<li><strong>Call</strong> the attribute — <code>post.author_fk()</code> — to navigate: returns the
+<li><strong>Call</strong> the attribute — <code>post.fk_author()</code> — to navigate: returns the
   related relation restricted to rows linked to the current predicate.</li>
 <li><strong><code>.set(...)</code></strong> — adds a JOIN condition on the owning relation. Three
   forms, all without importing the related class:<ul>
@@ -1795,10 +1795,10 @@ relation's constructor.</p>
   <summary>Example</summary>
   <p>Navigate to the related relation:
     <div class="highlight"><pre><span></span><code><a id="half_orm.fkey.FKey.__call__--__codelineno-0-1" name="half_orm.fkey.FKey.__call__--__codelineno-0-1" href="#half_orm.fkey.FKey.__call__--__codelineno-0-1"></a><span class="n">post</span>   <span class="o">=</span> <span class="n">Post</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="half_orm.fkey.FKey.__call__--__codelineno-0-2" name="half_orm.fkey.FKey.__call__--__codelineno-0-2" href="#half_orm.fkey.FKey.__call__--__codelineno-0-2"></a><span class="n">author</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">author_fk</span><span class="p">()</span>        <span class="c1"># author of post 1</span>
+<a id="half_orm.fkey.FKey.__call__--__codelineno-0-2" name="half_orm.fkey.FKey.__call__--__codelineno-0-2" href="#half_orm.fkey.FKey.__call__--__codelineno-0-2"></a><span class="n">author</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">fk_author</span><span class="p">()</span>        <span class="c1"># author of post 1</span>
 <a id="half_orm.fkey.FKey.__call__--__codelineno-0-3" name="half_orm.fkey.FKey.__call__--__codelineno-0-3" href="#half_orm.fkey.FKey.__call__--__codelineno-0-3"></a>
 <a id="half_orm.fkey.FKey.__call__--__codelineno-0-4" name="half_orm.fkey.FKey.__call__--__codelineno-0-4" href="#half_orm.fkey.FKey.__call__--__codelineno-0-4"></a><span class="c1"># with extra constraint</span>
-<a id="half_orm.fkey.FKey.__call__--__codelineno-0-5" name="half_orm.fkey.FKey.__call__--__codelineno-0-5" href="#half_orm.fkey.FKey.__call__--__codelineno-0-5"></a><span class="n">posts</span>  <span class="o">=</span> <span class="n">Author</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="s1">'Martin'</span><span class="p">)</span><span class="o">.</span><span class="n">post_rfk</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="p">(</span><span class="s1">'is not'</span><span class="p">,</span> <span class="n">NULL</span><span class="p">))</span>
+<a id="half_orm.fkey.FKey.__call__--__codelineno-0-5" name="half_orm.fkey.FKey.__call__--__codelineno-0-5" href="#half_orm.fkey.FKey.__call__--__codelineno-0-5"></a><span class="n">posts</span>  <span class="o">=</span> <span class="n">Author</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="s1">'Martin'</span><span class="p">)</span><span class="o">.</span><span class="n">rfk_post</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="p">(</span><span class="s1">'is not'</span><span class="p">,</span> <span class="n">NULL</span><span class="p">))</span>
 </code></pre></div></p>
 </details>
 
@@ -1950,13 +1950,13 @@ constructor. Ignored when <code>ho_to_rel</code> is provided.</p>
   <summary>Example</summary>
   <p>Without importing the related class:
     <div class="highlight"><pre><span></span><code><a id="half_orm.fkey.FKey.set--__codelineno-0-1" name="half_orm.fkey.FKey.set--__codelineno-0-1" href="#half_orm.fkey.FKey.set--__codelineno-0-1"></a><span class="n">post</span> <span class="o">=</span> <span class="n">Post</span><span class="p">()</span>
-<a id="half_orm.fkey.FKey.set--__codelineno-0-2" name="half_orm.fkey.FKey.set--__codelineno-0-2" href="#half_orm.fkey.FKey.set--__codelineno-0-2"></a><span class="n">post</span><span class="o">.</span><span class="n">author_fk</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>                            <span class="c1"># all authors</span>
-<a id="half_orm.fkey.FKey.set--__codelineno-0-3" name="half_orm.fkey.FKey.set--__codelineno-0-3" href="#half_orm.fkey.FKey.set--__codelineno-0-3"></a><span class="n">post</span><span class="o">.</span><span class="n">author_fk</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="p">(</span><span class="s1">'like'</span><span class="p">,</span> <span class="s1">'Mar%'</span><span class="p">))</span> <span class="c1"># filtered</span>
+<a id="half_orm.fkey.FKey.set--__codelineno-0-2" name="half_orm.fkey.FKey.set--__codelineno-0-2" href="#half_orm.fkey.FKey.set--__codelineno-0-2"></a><span class="n">post</span><span class="o">.</span><span class="n">fk_author</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>                            <span class="c1"># all authors</span>
+<a id="half_orm.fkey.FKey.set--__codelineno-0-3" name="half_orm.fkey.FKey.set--__codelineno-0-3" href="#half_orm.fkey.FKey.set--__codelineno-0-3"></a><span class="n">post</span><span class="o">.</span><span class="n">fk_author</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="p">(</span><span class="s1">'like'</span><span class="p">,</span> <span class="s1">'Mar%'</span><span class="p">))</span> <span class="c1"># filtered</span>
 </code></pre></div></p>
 <p>With an existing relation:
     <div class="highlight"><pre><span></span><code><a id="half_orm.fkey.FKey.set--__codelineno-1-1" name="half_orm.fkey.FKey.set--__codelineno-1-1" href="#half_orm.fkey.FKey.set--__codelineno-1-1"></a><span class="n">post</span> <span class="o">=</span> <span class="n">Post</span><span class="p">()</span>
-<a id="half_orm.fkey.FKey.set--__codelineno-1-2" name="half_orm.fkey.FKey.set--__codelineno-1-2" href="#half_orm.fkey.FKey.set--__codelineno-1-2"></a><span class="n">post</span><span class="o">.</span><span class="n">author_fk</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">Author</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="p">(</span><span class="s1">'like'</span><span class="p">,</span> <span class="s1">'Mar%'</span><span class="p">)))</span>
-<a id="half_orm.fkey.FKey.set--__codelineno-1-3" name="half_orm.fkey.FKey.set--__codelineno-1-3" href="#half_orm.fkey.FKey.set--__codelineno-1-3"></a><span class="c1"># equivalent to: Author(last_name=('like', 'Mar%')).post_rfk().ho_count()</span>
+<a id="half_orm.fkey.FKey.set--__codelineno-1-2" name="half_orm.fkey.FKey.set--__codelineno-1-2" href="#half_orm.fkey.FKey.set--__codelineno-1-2"></a><span class="n">post</span><span class="o">.</span><span class="n">fk_author</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">Author</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="p">(</span><span class="s1">'like'</span><span class="p">,</span> <span class="s1">'Mar%'</span><span class="p">)))</span>
+<a id="half_orm.fkey.FKey.set--__codelineno-1-3" name="half_orm.fkey.FKey.set--__codelineno-1-3" href="#half_orm.fkey.FKey.set--__codelineno-1-3"></a><span class="c1"># equivalent to: Author(last_name=('like', 'Mar%')).rfk_post().ho_count()</span>
 </code></pre></div></p>
 </details>        <p><em>New in version 0.18.6:</em> raises <code>RuntimeError</code> if setting this FK would create a cycle in the join graph.</p>
 
@@ -1986,7 +1986,7 @@ constructor. Ignored when <code>ho_to_rel</code> is provided.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 23, 2026 07:54:04 UTC">November 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 09:48:33 UTC">December 1, 2026</span>
   </span>
 
     
