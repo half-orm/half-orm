@@ -314,7 +314,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../api/model/" class="md-tabs__link">
+        <a href="../api/" class="md-tabs__link">
           
   
   
@@ -843,17 +843,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quick-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick reference
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1178,6 +1167,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -2018,17 +2035,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quick-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick reference
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2070,7 +2076,8 @@ database — is what you read, update, or delete.</p>
 <p>Adding a constraint specialises the predicate. Set operators (<code>|</code>, <code>&amp;</code>, <code>-</code>, <code>^</code>)
 are logical operators on predicates. Foreign key navigation composes predicates
 across tables.</p>
-<p>This guide covers everything you need, in order.</p>
+<p>This guide covers everything you need, in order. Once read, the
+<a href="../api/">quick reference</a> sums it up on one page.</p>
 <hr />
 <h2 id="schema-used-in-this-guide">Schema used in this guide<a class="headerlink" href="#schema-used-in-this-guide" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">create</span><span class="w"> </span><span class="k">schema</span><span class="w"> </span><span class="n">blog</span><span class="p">;</span>
@@ -2530,87 +2537,8 @@ plain function. Outside a relation method, use <code>with Transaction(model):</c
 <p>If <code>publish</code> raises, both inserts are rolled back. Nested <code>@transaction</code>
 methods use savepoints automatically.</p>
 <hr />
-<h2 id="quick-reference">Quick reference<a class="headerlink" href="#quick-reference" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Goal</th>
-<th>Code</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Connect</td>
-<td><a href="../api/model/#half_orm.model.Model"><code>Model('dbname')</code></a></td>
-</tr>
-<tr>
-<td>Get a relation class</td>
-<td><code>Rel =</code><a href="../api/model/#half_orm.model.Model.get_relation_class"><code>model.get_relation_class('schema.table')</code></a></td>
-</tr>
-<tr>
-<td>Tautological predicate (whole table)</td>
-<td><code>rel = Rel()</code></td>
-</tr>
-<tr>
-<td>Specialise a predicate</td>
-<td><code>rel = Rel(field=val, ...)</code></td>
-</tr>
-<tr>
-<td>Cardinality of the extension</td>
-<td><a href="../api/relation/#half_orm.relation.Relation.ho_count"><code>rel.ho_count()</code></a></td>
-</tr>
-<tr>
-<td>Enumerate the extension</td>
-<td><a href="../api/relation/#half_orm.relation.Relation.ho_select"><code>rel.ho_select('col1', 'col2')</code></a></td>
-</tr>
-<tr>
-<td>Add a row</td>
-<td><a href="../api/relation/#half_orm.relation.Relation.ho_insert"><code>Rel(col=val).ho_insert()</code></a></td>
-</tr>
-<tr>
-<td>Update the extension</td>
-<td><a href="../api/relation/#half_orm.relation.Relation.ho_update"><code>Rel(pred).ho_update(col=new_val)</code></a></td>
-</tr>
-<tr>
-<td>Delete the extension</td>
-<td><a href="../api/relation/#half_orm.relation.Relation.ho_delete"><code>Rel(pred).ho_delete()</code></a></td>
-</tr>
-<tr>
-<td>Assert singleton predicate (no DB)</td>
-<td><a href="../api/relation/#half_orm.relation.Relation.ho_assert_is_singleton"><code>Rel(pk=val).ho_assert_is_singleton()</code></a></td>
-</tr>
-<tr>
-<td>Compose into related table</td>
-<td><a href="../api/fkey/#half_orm.fkey.FKey.__call__"><code>rel.fk_attr()</code></a></td>
-</tr>
-<tr>
-<td>Compose via join</td>
-<td><a href="../api/fkey/#half_orm.fkey.FKey.set"><code>rel.fk_attr.set(Relation∣fields)</code></a></td>
-</tr>
-<tr>
-<td>Aggregate related extension</td>
-<td><a href="../api/relation/#half_orm.relation.Relation.ho_select"><code>rel.ho_select(json_agg={'fk_attr': ['col', ...]})</code></a></td>
-</tr>
-<tr>
-<td>Disjunction / conjunction / difference / negation / XOR</td>
-<td><code>a ∣ b</code>, <code>a &amp; b</code>, <code>a - b</code>, <code>-a</code>, <code>a ^ b</code></td>
-</tr>
-<tr>
-<td>Atomic operations</td>
-<td><a href="../api/transaction/#half_orm.transaction.Transaction"><code>with Transaction(model):</code></a></td>
-</tr>
-<tr>
-<td>SQL NULL</td>
-<td><code>from half_orm.null import NULL</code></td>
-</tr>
-<tr>
-<td>Inspect generated SQL</td>
-<td><code>model.sql_trace = True</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<p><strong>Next:</strong> the <a href="../api/relation/">API reference</a> documents every method in detail.</p>
+<p><strong>Next:</strong> the <a href="../api/">quick reference</a> sums up this page, one line per
+task; the <a href="../api/relation/">API reference</a> documents every method in detail.</p>
 <hr />
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2640,7 +2568,7 @@ methods use savepoints automatically.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 09:57:00 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 10:07:57 UTC">December 1, 2026</span>
   </span>
 
     
