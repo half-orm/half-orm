@@ -20,7 +20,8 @@
 - *Learn half-orm in half an hour*: the quick reference names the model
   (`model = Model('dbname')`) that its other lines use.
 - The quick reference leaves the end of *Learn half-orm in half an hour*
-  for a page of its own, first in *API Reference*.
+  for a page of its own, first in *API Reference*, where the README's link
+  now leads.
 
 # 2.1.1 (2026-12-01)
 

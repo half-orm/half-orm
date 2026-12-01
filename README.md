@@ -99,7 +99,7 @@ Author(id=alice['id']).ho_delete()
 ## Documentation
 
 - [Learn halfORM in half an hour](https://half-orm.github.io/half-orm/dev/half-an-hour/)
-- [API Reference](https://half-orm.github.io/half-orm/dev/api/relation/)
+- [API Reference](https://half-orm.github.io/half-orm/dev/api/)
 - [Why database-first](https://half-orm.github.io/half-orm/dev/essays/) — the argument
   behind the design, in six essays
 - [Breaking changes](https://half-orm.github.io/half-orm/latest/breaking-changes/) — and
