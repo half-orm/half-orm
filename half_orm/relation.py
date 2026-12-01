@@ -796,9 +796,9 @@ class Relation:
             Aggregate related rows as JSON (reverse FK):
                 ```python
                 alice = Author(last_name='Martin')
-                alice.rfk_post.set()   # join all posts
-                for row in alice.ho_select(json_agg={'rfk_post': ['id', 'title']}):
-                    print(row['rfk_post'])  # [{'id': 1, 'title': '...'}, ...]
+                alice.rfk_posts.set()   # join all posts
+                for row in alice.ho_select(json_agg={'rfk_posts': ['id', 'title']}):
+                    print(row['rfk_posts'])  # [{'id': 1, 'title': '...'}, ...]
                 ```
 
             Chained FK (A ← B → C) — aggregate the leaf relation's data:
@@ -808,9 +808,9 @@ class Relation:
                 post = Post(title='Hello')
                 comment = Comment()
                 comment.fk_author.set()   # chain: comment → person
-                post.rfk_comment.set(comment)
-                for row in post.ho_select(json_agg={'rfk_comment': ['last_name']}):
-                    print(row['rfk_comment'])  # [{'last_name': '...'}, ...]
+                post.rfk_comments.set(comment)
+                for row in post.ho_select(json_agg={'rfk_comments': ['last_name']}):
+                    print(row['rfk_comments'])  # [{'last_name': '...'}, ...]
                 ```
 
         *New in version 0.18.0:* ``distinct``, ``order_by``, ``limit`` and ``offset`` parameters.
@@ -2757,11 +2757,11 @@ def singleton(fct):
             ```python
             @register
             class Author(blog.get_relation_class('blog.author')):
-                Fkeys = {'rfk_post': '_reverse_fkey_blog_blog_post_author_id'}
+                Fkeys = {'rfk_posts': '_reverse_fkey_blog_blog_post_author_id'}
 
                 @singleton
                 def publish(self, title: str, content: str):
-                    return self.rfk_post(title=title, content=content).ho_insert()
+                    return self.rfk_posts(title=title, content=content).ho_insert()
 
             Author(id=1).publish('My post', 'Content here')   # OK
             Author(last_name='Martin').publish('…', '…')      # raises NotASingletonError
@@ -2819,7 +2819,7 @@ def transaction(fct):
                 @transaction
                 def publish_many(self, posts):
                     for title, content in posts:
-                        self.rfk_post(title=title, content=content).ho_insert()
+                        self.rfk_posts(title=title, content=content).ho_insert()
             ```
 
     """
@@ -2853,7 +2853,7 @@ def atransaction(fct):
                 @atransaction
                 async def apublish_many(self, posts):
                     for title, content in posts:
-                        await self.rfk_post(title=title, content=content).ho_ainsert()
+                        await self.rfk_posts(title=title, content=content).ho_ainsert()
             ```
 
     *New in version 0.18.0.*

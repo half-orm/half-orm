@@ -41,8 +41,8 @@ class FKey:
     @register
     class Post(blog.get_relation_class('blog.post')):
         Fkeys = {
-            'fk_author':   'post_author_id_fkey',
-            'rfk_comment': '_reverse_fkey_blog_blog_comment_post_id',
+            'fk_author':    'post_author_id_fkey',
+            'rfk_comments': '_reverse_fkey_blog_blog_comment_post_id',
         }
     ```
 
@@ -112,7 +112,7 @@ class FKey:
                 author = post.fk_author()        # author of post 1
 
                 # with extra constraint
-                posts  = Author(last_name='Martin').rfk_post(content=('is not', NULL))
+                posts  = Author(last_name='Martin').rfk_posts(content=('is not', NULL))
                 ```
 
         """
@@ -173,7 +173,7 @@ class FKey:
                 ```python
                 post = Post()
                 post.fk_author.set(Author(last_name=('like', 'Mar%')))
-                # equivalent to: Author(last_name=('like', 'Mar%')).rfk_post().ho_count()
+                # equivalent to: Author(last_name=('like', 'Mar%')).rfk_posts().ho_count()
                 ```
 
         *New in version 0.18.6:* raises ``RuntimeError`` if setting this FK would create a cycle in the join graph.

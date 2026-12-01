@@ -79,9 +79,9 @@ These methods execute SQL immediately and return results.
     ```python
     # Reverse FK, non-unique — author → posts (list)
     alice = Author(last_name='Martin')
-    alice.rfk_post.set()               # join all posts
-    for row in alice.ho_select(json_agg={'rfk_post': ['title']}):
-        print(row['rfk_post'])     # [{'title': '...'}, ...]
+    alice.rfk_posts.set()              # join all posts
+    for row in alice.ho_select(json_agg={'rfk_posts': ['title']}):
+        print(row['rfk_posts'])    # [{'title': '...'}, ...]
 
     # Direct FK — post → author (dict)
     post = Post(title='Hello')
@@ -95,9 +95,9 @@ These methods execute SQL immediately and return results.
     post = Post(title='Hello')
     comment = Comment()
     comment.fk_author.set()            # chain: comment → person
-    post.rfk_comment.set(comment)
-    for row in post.ho_select(json_agg={'rfk_comment': ['last_name']}):
-        print(row['rfk_comment'])  # [{'last_name': '...'}, ...]
+    post.rfk_comments.set(comment)
+    for row in post.ho_select(json_agg={'rfk_comments': ['last_name']}):
+        print(row['rfk_comments'])  # [{'last_name': '...'}, ...]
 
     # Chained FK, forward all the way (A → B → C) — pull fields from an
     # INTERMEDIATE hop too, not just the leaf, via 'intermediate_nodes'.

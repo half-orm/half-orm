@@ -635,7 +635,7 @@ class Model:
                 # Preferred: subclass and register
                 @register
                 class Author(blog.get_relation_class('blog.author')):
-                    Fkeys = {'rfk_post': '_reverse_fkey_blog_blog_post_author_id'}
+                    Fkeys = {'rfk_posts': '_reverse_fkey_blog_blog_post_author_id'}
                 ```
 
         """

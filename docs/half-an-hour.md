@@ -262,7 +262,7 @@ Author(last_name='Martin').ho_assert_is_singleton()         # raises: last_name 
 ```
 
 FK navigation also works: if navigating from a relation whose join fields fix
-the PK of the target, the result is a singleton. (`fk_post` and `rfk_comment`
+the PK of the target, the result is a singleton. (`fk_post` and `rfk_comments`
 are the foreign keys of `comment.post_id`, followed one way or the other: see
 [section 8](#8-foreign-keys-composing-predicates-across-tables-10-min).)
 
@@ -272,7 +272,7 @@ Comment(post_id=42).fk_post().ho_assert_is_singleton()      # OK
 Comment().fk_post().ho_assert_is_singleton()                # raises: post_id not fixed
 
 # post.id = 42 fixes comment.post_id, which is not unique → many comments
-Post(id=42).rfk_comment().ho_assert_is_singleton()          # raises
+Post(id=42).rfk_comments().ho_assert_is_singleton()         # raises
 ```
 
 Use it as a guard before any single-row write:
@@ -349,19 +349,24 @@ for one followed the other way (reverse): the same prefixes as the names
 halfORM generates (`fk_<constraint name>`, `rfk_<…>`). The prefix is required
 only for the [`Fkeys` of a view](#fkeys-on-views).
 
+A reverse foreign key usually leads to many rows: its alias is a plural
+(`rfk_posts`, `rfk_comments`). It stays singular only when a unique
+constraint on the referencing columns lets it lead to one row at most, as
+`rfk_profile` would for a `profile.author_id` declared `UNIQUE`.
+
 ```python
 @register
 class Post(blog.get_relation_class('blog.post')):
     Fkeys = {
-        'fk_author':   'post_author_id_fkey',                  # FK → author
-        'rfk_comment': '_reverse_fkey_blog_comment_post_id',   # ← comment
+        'fk_author':    'post_author_id_fkey',                  # FK → author
+        'rfk_comments': '_reverse_fkey_blog_comment_post_id',   # ← comments
     }
 
 @register
 class Author(blog.get_relation_class('blog.author')):
     Fkeys = {
-        'rfk_post':    '_reverse_fkey_blog_post_author_id',
-        'rfk_comment': '_reverse_fkey_blog_comment_author_id',
+        'rfk_posts':    '_reverse_fkey_blog_post_author_id',
+        'rfk_comments': '_reverse_fkey_blog_comment_author_id',
     }
 
 @register
@@ -425,7 +430,7 @@ to the rows linked to the current predicate's extension:
 post   = Post(id=1)
 author = post.fk_author()           # predicate: "is the author of post 1"
 
-posts_by_martin = Author(last_name='Martin').rfk_post()
+posts_by_martin = Author(last_name='Martin').rfk_posts()
                                     # predicate: "is a post written by a Martin"
 ```
 
@@ -433,7 +438,7 @@ The result is itself a predicate — keep composing it:
 
 ```python
 # "is a post written by a Martin with non-empty content"
-martin_posts = Author(last_name='Martin').rfk_post(content=('is not', NULL))
+martin_posts = Author(last_name='Martin').rfk_posts(content=('is not', NULL))
 print(martin_posts.ho_count())
 ```
 
@@ -467,18 +472,18 @@ print(comment.ho_count())
 ```python
 # For each author named Martin, their posts (id + title) as a JSON array
 alice = Author(last_name='Martin')
-alice.rfk_post.set()
+alice.rfk_posts.set()
 
-for row in alice.ho_select(json_agg={'rfk_post': ['id', 'title']}):
-    # row['rfk_post'] = [{'id': 1, 'title': '...'}, ...]
-    print(row['last_name'], row['rfk_post'])
+for row in alice.ho_select(json_agg={'rfk_posts': ['id', 'title']}):
+    # row['rfk_posts'] = [{'id': 1, 'title': '...'}, ...]
+    print(row['last_name'], row['rfk_posts'])
 ```
 
 Empty list = all fields. Optional `'alias'` key renames the output column:
 
 ```python
 alice.ho_select(json_agg={
-    'rfk_post': {'fields': ['id', 'title'], 'alias': 'posts'}
+    'rfk_posts': {'fields': ['id', 'title'], 'alias': 'posts'}
 })
 ```
 
@@ -528,8 +533,8 @@ when the write is destructive:
 
 ```python
 # The Martins' comments on posts a Dupont also commented on
-martins_comments = Author(last_name='Martin').rfk_comment()
-on_dupont_posts  = Author(last_name='Dupont').rfk_comment().fk_post().rfk_comment()
+martins_comments = Author(last_name='Martin').rfk_comments()
+on_dupont_posts  = Author(last_name='Dupont').rfk_comments().fk_post().rfk_comments()
 
 doomed = martins_comments & on_dupont_posts
 doomed.ho_count()    # check the extension
@@ -584,13 +589,13 @@ from half_orm.relation import singleton
 @register
 class Author(blog.get_relation_class('blog.author')):
     Fkeys = {
-        'rfk_post': '_reverse_fkey_blog_post_author_id',
+        'rfk_posts': '_reverse_fkey_blog_post_author_id',
     }
 
     @singleton
     def publish(self, title: str, content: str):
         """Add a post to the set defined by self (must be a singleton)."""
-        return self.rfk_post(title=title, content=content).ho_insert()
+        return self.rfk_posts(title=title, content=content).ho_insert()
 ```
 
 [`@singleton`](api/relation.md#half_orm.relation.singleton) calls [`ho_assert_is_singleton()`](api/relation.md#half_orm.relation.Relation.ho_assert_is_singleton) automatically — no DB round-trip,
@@ -613,16 +618,16 @@ from half_orm.relation import singleton, transaction
 @register
 class Author(blog.get_relation_class('blog.author')):
     Fkeys = {
-        'rfk_post': '_reverse_fkey_blog_post_author_id',
-        'rfk_comment': '_reverse_fkey_blog_comment_author_id',
+        'rfk_posts': '_reverse_fkey_blog_post_author_id',
+        'rfk_comments': '_reverse_fkey_blog_comment_author_id',
     }
 
     @singleton
     @transaction
     def publish(self, title: str, content: str):
         """Insert a post and its opening comment atomically."""
-        post = self.rfk_post(title=title, content=content).ho_insert()
-        self.rfk_comment(post_id=post['id'], body='First!').ho_insert()
+        post = self.rfk_posts(title=title, content=content).ho_insert()
+        self.rfk_comments(post_id=post['id'], body='First!').ho_insert()
         return post
 ```
 

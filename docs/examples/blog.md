@@ -166,15 +166,15 @@ from half_orm.model import register
 @register
 class User(blog.get_relation_class('actor.user')):
     Fkeys = {
-        'rfk_comment': '_reverse_fkey_blog_demo_blog_comment_author_id',
-        'rfk_post':    '_reverse_fkey_blog_demo_blog_post_author_id',
+        'rfk_comments': '_reverse_fkey_blog_demo_blog_comment_author_id',
+        'rfk_posts':    '_reverse_fkey_blog_demo_blog_post_author_id',
     }
 
 @register
 class Post(blog.get_relation_class('blog.post')):
     Fkeys = {
-        'rfk_comment': '_reverse_fkey_blog_demo_blog_comment_post_id',
-        'fk_author':   'post_author_id_fkey',
+        'rfk_comments': '_reverse_fkey_blog_demo_blog_comment_post_id',
+        'fk_author':    'post_author_id_fkey',
     }
 
 @register
@@ -182,13 +182,13 @@ class Comment(blog.get_relation_class('blog.comment')):
     Fkeys = {
         'fk_post':         'comment_post_id_fkey',
         'fk_author':       'comment_author_id_fkey',
-        'comment_type_fk': 'comment_comment_type_fkey',
+        'fk_comment_type': 'comment_comment_type_fkey',
     }
 
 @register
 class CommentType(blog.get_relation_class('blog.comment_type')):
     Fkeys = {
-        'rfk_comment': '_reverse_fkey_blog_demo_blog_comment_comment_type',
+        'rfk_comments': '_reverse_fkey_blog_demo_blog_comment_comment_type',
     }
 ```
 
@@ -211,7 +211,7 @@ Reviews left on a given post, via FK navigation:
 
 ```python
 intro = Post(id='b2000000-0000-0000-0000-000000000001')
-for row in intro.rfk_comment(comment_type='review').ho_select('content'):
+for row in intro.rfk_comments(comment_type='review').ho_select('content'):
     print(row['content'])
 ```
 
@@ -219,7 +219,7 @@ Every post written by Bob, going the other way (author → posts):
 
 ```python
 bob = User(email='bob@half-orm.org')
-for row in bob.rfk_post.ho_select('title'):
+for row in bob.rfk_posts.ho_select('title'):
     print(row['title'])
 ```
 
@@ -227,18 +227,18 @@ A post together with all its comments, in a single query:
 
 ```python
 intro = Post(id='b2000000-0000-0000-0000-000000000001')
-intro.rfk_comment.set()
+intro.rfk_comments.set()
 
-for row in intro.ho_select(json_agg={'rfk_comment': ['content', 'comment_type']}):
+for row in intro.ho_select(json_agg={'rfk_comments': ['content', 'comment_type']}):
     print(row['title'])
-    for comment in row['rfk_comment']:
+    for comment in row['rfk_comments']:
         print(' -', comment['comment_type'], ':', comment['content'])
 ```
 
 ### Predicate algebra: posts with no reviews yet
 
 ```python
-reviewed = Post().rfk_comment.set(comment_type='review')
+reviewed = Post().rfk_comments.set(comment_type='review')
 unreviewed = Post(published=True) - reviewed
 
 for row in unreviewed.ho_select('title'):
@@ -257,16 +257,16 @@ from half_orm.relation import singleton, transaction
 @register
 class User(blog.get_relation_class('actor.user')):
     Fkeys = {
-        'rfk_comment': '_reverse_fkey_blog_demo_blog_comment_author_id',
-        'rfk_post':    '_reverse_fkey_blog_demo_blog_post_author_id',
+        'rfk_comments': '_reverse_fkey_blog_demo_blog_comment_author_id',
+        'rfk_posts':    '_reverse_fkey_blog_demo_blog_post_author_id',
     }
 
     @singleton
     @transaction
     def publish(self, title: str, content: str):
         """Insert a post and seed it with an opening comment, atomically."""
-        post = self.rfk_post(title=title, content=content, published=True).ho_insert()
-        self.rfk_comment(
+        post = self.rfk_posts(title=title, content=content, published=True).ho_insert()
+        self.rfk_comments(
             post_id=post['id'], content='First!', comment_type='comment',
         ).ho_insert()
         return post
@@ -275,7 +275,7 @@ alice = User(email='alice@half-orm.org')
 alice.publish('UUID v7 in practice', 'A follow-up to the UUID v4 vs v7 post...')
 ```
 
-`self.rfk_post(...)` and `self.rfk_comment(...)` both navigate from a
+`self.rfk_posts(...)` and `self.rfk_comments(...)` both navigate from a
 singleton (`alice`), so `author_id` is already bound to Alice's `id` — only
 `title`/`content` and `post_id`/`content`/`comment_type` need to be supplied.
 If the comment insert fails, the post insert rolls back too: `publish` either
