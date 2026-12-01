@@ -163,6 +163,7 @@ nav:
     - halfORM vs SQLAlchemy Core vs Django ORM: essays/comparison.md
     - Git Is the Migration Tool: essays/git-is-the-migration-tool.md
   - API Reference:
+    - Quick reference: api/index.md
     - Model: api/model.md
     - Relation: api/relation.md
     - Field: api/field.md
