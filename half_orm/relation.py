@@ -1156,8 +1156,9 @@ class Relation:
         Args:
             *args: column names to return from the deleted rows. Pass
                 ``'*'`` to return all columns.
-            delete_all (bool): must be ``True`` when no primary key field
-                is set, as a safety guard against accidental mass deletions.
+            delete_all (bool): must be ``True`` when ``self`` has no
+                constraint set, to confirm the intent to delete all rows: a
+                safety guard against accidental mass deletions.
                 Default: ``False``.
 
         Returns:

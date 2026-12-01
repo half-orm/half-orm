@@ -1,5 +1,13 @@
 # Unreleased
 
+## Documentation
+
+- `delete_all=True` is required by `ho_delete()` only on an unconstrained
+  relation, such as `Post()`. *Learn half-orm in half an hour* and the
+  docstring of `ho_delete()` said it was required whenever no primary key
+  field is set, and the guide's example passed it to `Post(author_id=1)`,
+  which needs no such flag.
+
 # 2.1.1 (2026-12-01)
 
 ## Fixes

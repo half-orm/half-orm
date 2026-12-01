@@ -303,9 +303,12 @@ Post(author_id=99).ho_update(content='[archived]')
 ```python
 Author(id=99).ho_assert_is_singleton().ho_delete()
 
-# delete_all=True is required when no primary key field is set
+# Delete all posts for a given author
+Post(author_id=1).ho_delete()
+
+# An unconstrained relation denotes every row: delete_all=True is required
 # — a deliberate safety guard against accidental mass deletions.
-Post(author_id=1).ho_delete(delete_all=True)
+Post().ho_delete(delete_all=True)
 ```
 
 ---
