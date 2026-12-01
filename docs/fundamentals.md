@@ -637,7 +637,7 @@ halfORM doesn't automatically load related data, giving you control over perform
 author = Author(email='alice@example.com')
 
 # This creates a new query for posts
-posts = author.posts_rfk()
+posts = author.rfk_posts()
 
 # This executes the posts query
 post_count = posts.ho_count()

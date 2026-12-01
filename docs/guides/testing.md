@@ -49,7 +49,7 @@ assert 'Gaston' in result['values']
 
 ```python
 person = Person(last_name='Lagaffe')
-posts = person.post_rfk(title='Easy')
+posts = person.rfk_post(title='Easy')
 result = posts.ho_where_display()
 
 assert len(result['joins']) == 1          # one JOIN toward actor.person
@@ -74,7 +74,7 @@ from unittest import TestCase
 class TestQueryConstruction(TestCase):
     def test_fk_join_is_built(self):
         person = Person(last_name='Lagaffe')
-        posts = person.post_rfk(title='Easy')
+        posts = person.rfk_post(title='Easy')
         result = posts.ho_where_display()
 
         self.assertIsNotNone(result)

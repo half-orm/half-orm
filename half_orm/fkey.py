@@ -7,7 +7,7 @@
 every foreign key declared in the database schema — both direct FKs and reverse
 FKs. They are exposed as attributes on relation instances and used in two ways:
 
-* **Call** the attribute to navigate to the related relation (``post.author_fk()``).
+* **Call** the attribute to navigate to the related relation (``post.fk_author()``).
 * **``.set(rel)``** to add a JOIN condition on the owning relation.
 """
 
@@ -34,15 +34,15 @@ class FKey:
     """A foreign key attribute on a :class:`~half_orm.relation.Relation`.
 
     FK attributes are exposed automatically on every relation class — both
-    direct FKs (``table_fk``) and reverse FKs (``_reverse_fkey_...``).
+    direct FKs (``fk_<constraint name>``) and reverse FKs (``rfk_...``).
     Give them friendly names via the ``Fkeys`` class attribute:
 
     ```python
     @register
     class Post(blog.get_relation_class('blog.post')):
         Fkeys = {
-            'author_fk':   'post_author_id_fkey',
-            'comment_rfk': '_reverse_fkey_blog_blog_comment_post_id',
+            'fk_author':   'post_author_id_fkey',
+            'rfk_comment': '_reverse_fkey_blog_blog_comment_post_id',
         }
     ```
 
@@ -55,7 +55,7 @@ class FKey:
 
     Use a FK attribute in two ways:
 
-    * **Call it** (``post.author_fk()``) to navigate: returns the related
+    * **Call it** (``post.fk_author()``) to navigate: returns the related
       relation restricted to rows linked to the current predicate.
     * **``.set(rel)``** to add a JOIN condition on the owning relation.
 
@@ -109,10 +109,10 @@ class FKey:
             Navigate to the related relation:
                 ```python
                 post   = Post(id=1)
-                author = post.author_fk()        # author of post 1
+                author = post.fk_author()        # author of post 1
 
                 # with extra constraint
-                posts  = Author(last_name='Martin').post_rfk(content=('is not', NULL))
+                posts  = Author(last_name='Martin').rfk_post(content=('is not', NULL))
                 ```
 
         """
@@ -165,15 +165,15 @@ class FKey:
             Without importing the related class:
                 ```python
                 post = Post()
-                post.author_fk.set()                            # all authors
-                post.author_fk.set(last_name=('like', 'Mar%')) # filtered
+                post.fk_author.set()                            # all authors
+                post.fk_author.set(last_name=('like', 'Mar%')) # filtered
                 ```
 
             With an existing relation:
                 ```python
                 post = Post()
-                post.author_fk.set(Author(last_name=('like', 'Mar%')))
-                # equivalent to: Author(last_name=('like', 'Mar%')).post_rfk().ho_count()
+                post.fk_author.set(Author(last_name=('like', 'Mar%')))
+                # equivalent to: Author(last_name=('like', 'Mar%')).rfk_post().ho_count()
                 ```
 
         *New in version 0.18.6:* raises ``RuntimeError`` if setting this FK would create a cycle in the join graph.

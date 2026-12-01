@@ -348,7 +348,7 @@ def assertSamePredicate(rel1, rel2, msg=None):
 
         assertSamePredicate(
             post.reviewers(),
-            post.rfk_comments().author_fk(),
+            post.rfk_comments().fk_author(),
         )
     """
     k1 = rel1.ho_structural_key()

@@ -7,7 +7,7 @@ compose JOIN conditions.
 
 Two usage patterns:
 
-* **Call** the attribute — `post.author_fk()` — to navigate: returns the
+* **Call** the attribute — `post.fk_author()` — to navigate: returns the
   related relation restricted to rows linked to the current predicate.
 * **`.set(...)`** — adds a JOIN condition on the owning relation. Three
   forms, all without importing the related class:

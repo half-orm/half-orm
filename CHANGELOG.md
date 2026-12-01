@@ -7,6 +7,14 @@
   docstring of `ho_delete()` said it was required whenever no primary key
   field is set, and the guide's example passed it to `Post(author_id=1)`,
   which needs no such flag.
+- The documentation and the docstrings name `Fkeys` aliases after the
+  prefixes half_orm uses: `fk_author`, `rfk_post` instead of `author_fk`,
+  `post_rfk`. The docstring of `FKey` said a direct foreign key is exposed
+  as `table_fk`: it is `fk_<constraint name>`.
+- *Learn half-orm in half an hour*: the prefixes are a convention, required
+  only in the `Fkeys` of a view. Section 5 links its foreign keys to
+  section 8, and shows that a reverse foreign key, such as
+  `Post(id=42).rfk_comment()`, is no singleton.
 
 # 2.1.1 (2026-12-01)
 

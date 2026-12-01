@@ -79,25 +79,25 @@ These methods execute SQL immediately and return results.
     ```python
     # Reverse FK, non-unique — author → posts (list)
     alice = Author(last_name='Martin')
-    alice.post_rfk.set()               # join all posts
-    for row in alice.ho_select(json_agg={'post_rfk': ['title']}):
-        print(row['post_rfk'])     # [{'title': '...'}, ...]
+    alice.rfk_post.set()               # join all posts
+    for row in alice.ho_select(json_agg={'rfk_post': ['title']}):
+        print(row['rfk_post'])     # [{'title': '...'}, ...]
 
     # Direct FK — post → author (dict)
     post = Post(title='Hello')
-    post.author_fk.set()               # join all authors
-    for row in post.ho_select(json_agg={'author_fk': ['last_name']}):
-        print(row['author_fk'])    # {'last_name': 'Martin'}
+    post.fk_author.set()               # join all authors
+    for row in post.ho_select(json_agg={'fk_author': ['last_name']}):
+        print(row['fk_author'])    # {'last_name': 'Martin'}
 
     # Chained FK (A ← B → C) — aggregate the leaf relation's data
     # For each post, collect the persons who commented on it.
     # post ← comment → person  (comment is the junction)
     post = Post(title='Hello')
     comment = Comment()
-    comment.author_fk.set()            # chain: comment → person
-    post.comment_rfk.set(comment)
-    for row in post.ho_select(json_agg={'comment_rfk': ['last_name']}):
-        print(row['comment_rfk'])  # [{'last_name': '...'}, ...]
+    comment.fk_author.set()            # chain: comment → person
+    post.rfk_comment.set(comment)
+    for row in post.ho_select(json_agg={'rfk_comment': ['last_name']}):
+        print(row['rfk_comment'])  # [{'last_name': '...'}, ...]
 
     # Chained FK, forward all the way (A → B → C) — pull fields from an
     # INTERMEDIATE hop too, not just the leaf, via 'intermediate_nodes'.
@@ -105,15 +105,15 @@ These methods execute SQL immediately and return results.
     # post's author's 'last_name', merged into one flat object.
     comment = Comment(content='nice post')
     post = Post()
-    post.author_fk.set()               # chain: post → person (the leaf)
-    comment.post_fk.set(post)
+    post.fk_author.set()               # chain: post → person (the leaf)
+    comment.fk_post.set(post)
     for row in comment.ho_select(json_agg={
-        'post_fk': {
+        'fk_post': {
             'fields': ['last_name'],             # leaf (person)
             'intermediate_nodes': {'fields': ['title']},  # hop 1 (post)
         },
     }):
-        print(row['post_fk'])  # {'title': '...', 'last_name': '...'}
+        print(row['fk_post'])  # {'title': '...', 'last_name': '...'}
     ```
 
     `intermediate_nodes` is purely additive — omit it and a chain behaves

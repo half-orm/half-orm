@@ -81,9 +81,9 @@ except MultipleRowsError:
 
 # FK navigation — no JOIN written by hand
 post = Post(id=1)
-post.author_fk.set()                         # join all authors
-for row in post.ho_select(json_agg={'author_fk': ['first_name', 'last_name']}):
-    print(row['author_fk'])                  # {'first_name': 'Alice', 'last_name': 'Martin'}
+post.fk_author.set()                         # join all authors
+for row in post.ho_select(json_agg={'fk_author': ['first_name', 'last_name']}):
+    print(row['fk_author'])                  # {'first_name': 'Alice', 'last_name': 'Martin'}
 
 # Set operators — compose predicates before hitting the database
 recent   = Post(created_at=('>', '2024-01-01'))

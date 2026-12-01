@@ -169,7 +169,7 @@ class Transaction:
                 ```python
                 @transaction
                 def publish(self, title):
-                    post = self.post_rfk(title=title).ho_insert()
+                    post = self.rfk_post(title=title).ho_insert()
                     Transaction(self._ho_model).after_commit(
                         lambda: broadcast('post', 'create', post['id']))
                     self.index(post)       # may raise — nothing is broadcast
