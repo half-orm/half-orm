@@ -640,7 +640,7 @@ methods use savepoints automatically.
 
 | Goal | Code |
 |------|------|
-| Connect | [`Model('dbname')`](api/model.md#half_orm.model.Model) |
+| Connect | `model = `[`Model('dbname')`](api/model.md#half_orm.model.Model) |
 | Get a relation class | `Rel = `[`model.get_relation_class('schema.table')`](api/model.md#half_orm.model.Model.get_relation_class) |
 | Tautological predicate (whole table) | `rel = Rel()` |
 | Specialise a predicate | `rel = Rel(field=val, ...)` |

@@ -17,6 +17,8 @@
   only in the `Fkeys` of a view. Section 5 links its foreign keys to
   section 8, and shows that a reverse foreign key, such as
   `Post(id=42).rfk_comments()`, is no singleton.
+- *Learn half-orm in half an hour*: the quick reference names the model
+  (`model = Model('dbname')`) that its other lines use.
 
 # 2.1.1 (2026-12-01)
 
