@@ -606,17 +606,15 @@ For complex calculations, use PostgreSQL functions:
 -- Create a function for complex business logic
 CREATE OR REPLACE FUNCTION blog.get_trending_posts(days_back INTEGER)
 RETURNS TABLE(post_id INTEGER, score NUMERIC) AS $$
-BEGIN
-    RETURN QUERY
-    SELECT 
+    SELECT
         p.id,
-        (p.view_count::NUMERIC / EXTRACT(days FROM NOW() - p.published_at)) as score
+        -- views per day since publication, at least one day
+        (p.view_count / GREATEST(EXTRACT(EPOCH FROM NOW() - p.published_at) / 86400, 1))::NUMERIC
     FROM blog.post p
-    WHERE p.published_at > NOW() - INTERVAL '%s days', days_back
-    AND p.is_published = TRUE
-    ORDER BY score DESC;
-END;
-$$ LANGUAGE plpgsql;
+    WHERE p.published_at > NOW() - make_interval(days => days_back)
+    AND p.is_published
+    ORDER BY 2 DESC;
+$$ LANGUAGE sql STABLE;
 ```
 
 ```python

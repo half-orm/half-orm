@@ -12,6 +12,10 @@
 
 ## Documentation
 
+- The fundamentals' example function `blog.get_trending_posts` did not
+  compile (`INTERVAL '%s days', days_back`), and divided by zero for a
+  post published less than a day before. It is a SQL function now, scoring
+  the views per day since publication, one day at least.
 - `delete_all=True` is required by `ho_delete()` only on an unconstrained
   relation, such as `Post()`. *Learn half-orm in half an hour* and the
   docstring of `ho_delete()` said it was required whenever no primary key
