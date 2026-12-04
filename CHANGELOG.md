@@ -1,5 +1,7 @@
 # Unreleased
 
+# 2.2.0 (2026-12-04)
+
 ## Features
 
 - `Relation.ho_model`: the model of a relation, public and read-only, on
@@ -36,6 +38,16 @@
 - The quick reference leaves the end of *Learn half-orm in half an hour*
   for a page of its own, first in *API Reference*, where the README's link
   now leads.
+
+* docs(fundamentals): a get_trending_posts that compiles (57861985)
+* feat(relation): ho_model, the public model of a relation (#56) (e6d27e6b)
+* docs: link half-orm-dev to its documentation site (98429355)
+* docs(readme): API Reference opens on the quick reference (66043198)
+* docs: the quick reference gets a page of its own, first in API Reference (873a8922)
+* docs(half-an-hour): name the model in the quick reference (bf9af025)
+* docs: reverse Fkeys aliases are plural, unless the referencing columns are unique (a5104be0)
+* docs: name Fkeys aliases with the fk_/rfk_ prefixes, a convention (97064b51)
+* docs(relation): delete_all is required only on an unconstrained relation (0fb2b717)
 
 # 2.1.1 (2026-12-01)
 
