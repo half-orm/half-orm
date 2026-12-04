@@ -373,6 +373,17 @@ These methods inspect or assert on the predicate **without executing SQL**.
 
 ---
 
+## Model
+
+::: half_orm.relation.Relation.ho_model
+    options:
+      show_root_heading: true
+      show_source: false
+      show_attribute_values: false
+      heading_level: 3
+
+---
+
 ## Decorators
 
 ::: half_orm.relation.singleton

@@ -1,5 +1,15 @@
 # Unreleased
 
+## Features
+
+- `Relation.ho_model`: the model of a relation, public and read-only, on
+  the class and on its instances (`Post.ho_model`, `self.ho_model` in a
+  method). A method of a relation class calls a database function with
+  `self.ho_model.execute_function(...)`, without importing the model nor
+  reaching for the private `_ho_model`, which stays for internal use.
+  Documented in the API reference (*Relation*, *Model*) and in the
+  fundamentals, next to `execute_function` (#56).
+
 ## Documentation
 
 - `delete_all=True` is required by `ho_delete()` only on an unconstrained

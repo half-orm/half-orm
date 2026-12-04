@@ -626,6 +626,17 @@ for post_data in trending:
     print(f"Post {post_data['post_id']}: score {post_data['score']}")
 ```
 
+The function ranks posts: its call belongs on the class of the posts, where
+the model is at hand as `ho_model`, on the class and on its instances:
+
+```python
+class Post(blog.get_relation_class('blog.post')):
+    def trending(self, days):
+        return self.ho_model.execute_function('blog.get_trending_posts', days)
+
+trending = Post().trending(30)
+```
+
 ## Performance Principles
 
 ### Lazy Loading by Default

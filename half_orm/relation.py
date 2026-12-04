@@ -303,6 +303,21 @@ def _ho_build_json_agg_pairs(fk_rel, hops, spec, fields, fkey_attr):
     return pairs
 
 
+class _ModelOfRelation:
+    """Descriptor of ``Relation.ho_model``: the class's model, read-only.
+
+    A property is read on instances only; this one is read on the class too
+    (``Post.ho_model``), and refuses an assignment on an instance.
+    """
+    def __get__(self, obj, cls=None):
+        if cls is None:
+            cls = type(obj)
+        return cls._ho_model
+
+    def __set__(self, obj, value):
+        raise AttributeError("ho_model is read-only")
+
+
 class _SetOperators:
     """_SetOperators class stores the set operations made on the Relation class objects
 
@@ -1225,6 +1240,25 @@ class Relation:
 
     async def __aexecute(self, query, values):
         return await self._ho_model._aexecute_query(query, values)
+
+    ho_model = _ModelOfRelation()
+    """The [Model](model.md) of the relation's database, on the class and on
+    its instances (read-only).
+
+    A method of a relation class reaches the database through it, without
+    importing the model: to call a function, or to run what the API cannot
+    express.
+
+    ```python
+    class Post(model.get_relation_class('blog.post')):
+        def trending(self, days):
+            return self.ho_model.execute_function('blog.get_trending_posts', days)
+
+    Post.ho_model is Post().ho_model    # True
+    ```
+
+    *New in version 2.2.0.*
+    """
 
     @property
     def ho_id(self):
