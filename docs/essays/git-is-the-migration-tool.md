@@ -394,4 +394,4 @@ that covering it well is enough.
 
 ---
 
-*half-orm-dev lives in its own repository: [half-orm/half-orm-dev](https://github.com/half-orm/half-orm-dev).*
+*half-orm-dev lives in its own repository, [half-orm/half-orm-dev](https://github.com/half-orm/half-orm-dev); its documentation is at [half-orm.github.io/half-orm-dev](https://half-orm.github.io/half-orm-dev/).*

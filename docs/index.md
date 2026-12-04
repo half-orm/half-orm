@@ -88,5 +88,5 @@ Author(id=alice['id']).ho_assert_is_singleton().ho_delete()
 
 | Extension | Description |
 |-----------|-------------|
-| [half-orm-dev](https://github.com/half-orm/half-orm-dev) | Development tools — `half_orm dev` project scaffolding, patch management, and schema synchronisation. |
+| [half-orm-dev](https://half-orm.github.io/half-orm-dev/) | Development tools — `half_orm dev` project scaffolding, patch management, and schema synchronisation. |
 

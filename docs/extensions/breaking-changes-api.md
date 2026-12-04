@@ -2,7 +2,7 @@
 
 halfORM ships a set of `BREAKING_CHANGES-X.Y.Z.md` files inside the installed
 package. Extensions that manage upgrades (e.g.
-[half-orm-dev](https://github.com/half-orm/half-orm-dev)) can read these files
+[half-orm-dev](https://half-orm.github.io/half-orm-dev/)) can read these files
 to display relevant migration notes before asking the user to confirm an
 upgrade.
 
