@@ -1277,6 +1277,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#half_orm.relation.Relation.ho_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ho_model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#decorators" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2162,6 +2190,34 @@
     <span class="md-ellipsis">
       
         ho_description
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#half_orm.relation.Relation.ho_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ho_model
       
     </span>
   </a>
@@ -4282,6 +4338,42 @@ that are set.</p>
     </div>
 
 </div><hr />
+<h2 id="model">Model<a class="headerlink" href="#model" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="half_orm.relation.Relation.ho_model" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ho_model</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#half_orm.relation.Relation.ho_model" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+
+        <p>The <a href="../model/">Model</a> of the relation's database, on the class and on
+its instances (read-only).</p>
+<p>A method of a relation class reaches the database through it, without
+importing the model: to call a function, or to run what the API cannot
+express.</p>
+<div class="highlight"><pre><span></span><code><a id="half_orm.relation.Relation.ho_model--__codelineno-0-1" name="half_orm.relation.Relation.ho_model--__codelineno-0-1" href="#half_orm.relation.Relation.ho_model--__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
+<a id="half_orm.relation.Relation.ho_model--__codelineno-0-2" name="half_orm.relation.Relation.ho_model--__codelineno-0-2" href="#half_orm.relation.Relation.ho_model--__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">trending</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">days</span><span class="p">):</span>
+<a id="half_orm.relation.Relation.ho_model--__codelineno-0-3" name="half_orm.relation.Relation.ho_model--__codelineno-0-3" href="#half_orm.relation.Relation.ho_model--__codelineno-0-3"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ho_model</span><span class="o">.</span><span class="n">execute_function</span><span class="p">(</span><span class="s1">'blog.get_trending_posts'</span><span class="p">,</span> <span class="n">days</span><span class="p">)</span>
+<a id="half_orm.relation.Relation.ho_model--__codelineno-0-4" name="half_orm.relation.Relation.ho_model--__codelineno-0-4" href="#half_orm.relation.Relation.ho_model--__codelineno-0-4"></a>
+<a id="half_orm.relation.Relation.ho_model--__codelineno-0-5" name="half_orm.relation.Relation.ho_model--__codelineno-0-5" href="#half_orm.relation.Relation.ho_model--__codelineno-0-5"></a><span class="n">Post</span><span class="o">.</span><span class="n">ho_model</span> <span class="ow">is</span> <span class="n">Post</span><span class="p">()</span><span class="o">.</span><span class="n">ho_model</span>    <span class="c1"># True</span>
+</code></pre></div>
+<p><em>New in version 2.2.0.</em></p>
+
+    </div>
+
+</div><hr />
 <h2 id="decorators">Decorators<a class="headerlink" href="#decorators" title="Permanent link">&para;</a></h2>
 
 
@@ -4518,7 +4610,7 @@ edge case entirely.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 09:57:00 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 07:10:56 UTC">December 4, 2026</span>
   </span>
 
     
