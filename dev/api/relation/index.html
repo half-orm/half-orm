@@ -2398,6 +2398,10 @@ all columns are returned (equivalent to <code>RETURNING *</code>).</p>
           </tr>
       </tbody>
     </table>
+        <p>A field left at <code>None</code> means "not provided": the column is left
+out of the INSERT and its <code>DEFAULT</code> applies. To insert NULL,
+set the field to <code>half_orm.null.NULL</code>. See <em>Fundamentals</em>,
+"NULL vs None".</p>
 
 
     <p><span class="doc-section-title">Returns:</span></p>
@@ -3096,7 +3100,12 @@ Default: <code>False</code>.</p>
             <td>
               <div class="doc-md-description">
                 <p><code>{column_name: new_value}</code> pairs to apply.
-<code>None</code> values are silently ignored.</p>
+<code>None</code> means "not provided": that column is left
+unchanged. To set a column to NULL, pass
+<code>half_orm.null.NULL</code>. When every value is <code>None</code> (or
+none is given), nothing is written and a <code>DEBUG</code> message
+is logged on the <code>half_orm.relation</code> logger. See
+<em>Fundamentals</em>, "NULL vs None".</p>
               </div>
             </td>
             <td>
