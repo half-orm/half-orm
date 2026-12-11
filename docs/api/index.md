@@ -21,5 +21,5 @@ line each. `model` is the connection to the database, `Rel` a relation class,
 | Aggregate related extension | [`rel.ho_select(json_agg={'fk_attr': ['col', ...]})`](relation.md#half_orm.relation.Relation.ho_select) |
 | Disjunction / conjunction / difference / negation / XOR | `a ∣ b`, `a & b`, `a - b`, `-a`, `a ^ b` |
 | Atomic operations | [`with Transaction(model):`](transaction.md#half_orm.transaction.Transaction) |
-| SQL NULL | `from half_orm.null import NULL` |
+| SQL NULL (`None` means "not provided": no constraint, column left out or unchanged) | `from half_orm.null import NULL` |
 | Inspect generated SQL | `model.sql_trace = True` |

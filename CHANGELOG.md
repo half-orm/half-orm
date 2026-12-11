@@ -1,5 +1,23 @@
 # Unreleased
 
+## Features
+
+- `ho_update` logs a `DEBUG` message on the `half_orm.relation` logger when
+  it has nothing to write: every value given is `None`, or none is given.
+  The caller who meant SQL NULL finds out why the old value stayed in
+  place (#57).
+
+## Documentation
+
+- `None` means "not provided" in every method, stated once for all: no
+  constraint in a predicate, column left out by `ho_insert` (its `DEFAULT`
+  applies), column left unchanged by `ho_update`. The fundamentals'
+  "NULL vs None" section now covers the writes and the round trip: what
+  `ho_select` returns as `None` is NULL, but writing that `None` back, or a
+  JSON `null`, clears nothing; write `NULL` instead. The docstrings of
+  `ho_insert` and `ho_update`, which said "`None` values are silently
+  ignored", and the quick reference say so too (#57).
+
 # 2.2.0 (2026-12-04)
 
 ## Features

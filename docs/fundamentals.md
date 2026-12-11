@@ -269,6 +269,47 @@ author_subset = Author(id=('>=', 10)) & Author(id=('<=', 50))
 
 halfORM makes an important distinction between `None` (Python) and `NULL` (SQL) that can be confusing but is essential for correct usage:
 
+### None means "not provided", in every method
+
+`None` is the default value of a Python variable: halfORM never reads it as
+a value, `NULL` or any other. The rule is the same everywhere:
+
+| Where `None` is given | What happens |
+|---|---|
+| A predicate: `Author(bio=None)` | No constraint on `bio`: same as `Author()` |
+| `ho_insert`: `Author(..., bio=None).ho_insert()` | `bio` is left out of the `INSERT`: its `DEFAULT` applies |
+| `ho_update`: `Author(id=1).ho_update(bio=None)` | `bio` is left unchanged |
+
+To use SQL NULL, write the `NULL` sentinel: `Author(bio=NULL)`,
+`Author(id=1).ho_update(bio=NULL)`. When every value given to `ho_update`
+is `None`, nothing is written; the `half_orm.relation` logger says so at
+`DEBUG` level.
+
+### Reading NULL, writing NULL
+
+The trap is in the round trip. `ho_select` returns `None` for a NULL column,
+as psycopg does; but that `None`, passed back to `ho_update`, clears
+nothing, and the old value stays in place. The same goes for a JSON `null`
+sent by a client to clear a field.
+
+What you read as `None` is NULL; to write NULL, use `NULL`. When a payload
+uses `null` to mean "clear this field", map it explicitly, for the fields
+the client actually sent:
+
+```python
+from half_orm.null import NULL
+
+payload = {'bio': None, 'email': 'alice@example.com'}  # parsed JSON
+Author(id=1).ho_update(**{
+    key: NULL if value is None else value
+    for key, value in payload.items()
+})
+# UPDATE ... SET bio = NULL, email = 'alice@example.com' WHERE id = 1
+```
+
+Leave the mapping out when `None` means "not sent": the fields left at
+`None` are then simply not touched, which is what a partial update wants.
+
 ### Python None vs SQL NULL
 
 ```python
@@ -392,7 +433,7 @@ post.ho_update(
    from half_orm.null import NULL
    ```
 
-2. **Use None to disable constraints**:
+2. **Use None for "not provided"** (no constraint, column left out or unchanged):
    ```python
    # Search all authors (ignore email field)
    all_authors = Author(email=None)  # email ignored

@@ -23,6 +23,7 @@ Example:
 import csv
 import inspect
 import itertools
+import logging
 from dataclasses import dataclass
 import re
 import operator
@@ -46,6 +47,8 @@ from half_orm.sql_ast import (
     And as ASTAnd, Not as ASTNot, Group as ASTGroup, SetOp as ASTSetOp,
     CompoundSelect as ASTCompoundSelect,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 def _ho_walk_fk_chain(fk_rel):
     """Walk `fk_rel`'s forward chain of already-`.set()` FKeys (`_ho_join_to`),
@@ -582,6 +585,11 @@ class Relation:
                 all columns are returned (equivalent to ``RETURNING *``).
             upsert (bool): add ``ON CONFLICT DO UPDATE`` to the INSERT. Default: ``False``.
 
+        A field left at ``None`` means "not provided": the column is left
+        out of the INSERT and its ``DEFAULT`` applies. To insert NULL,
+        set the field to ``half_orm.null.NULL``. See *Fundamentals*,
+        "NULL vs None".
+
         Returns:
             dict: the inserted row.
 
@@ -1040,6 +1048,13 @@ class Relation:
         self._ho_check_colums(*(kwargs.keys()))
         update_args = {key: value for key, value in kwargs.items() if value is not None}
         if not update_args:
+            # None means "not provided": nothing is written. Say so at debug
+            # level, for the caller who meant NULL (half_orm.null.NULL).
+            _LOGGER.debug(
+                '%s.ho_update: nothing to update, %s',
+                self.__class__.__name__,
+                f'every value is None: {", ".join(kwargs)}' if kwargs
+                else 'no value given')
             return None
         self._ho_query_type = 'update'
         set_clause = []
@@ -1091,7 +1106,12 @@ class Relation:
                 constraint set, to confirm the intent to update all rows.
                 Default: ``False``.
             **kwargs: ``{column_name: new_value}`` pairs to apply.
-                ``None`` values are silently ignored.
+                ``None`` means "not provided": that column is left
+                unchanged. To set a column to NULL, pass
+                ``half_orm.null.NULL``. When every value is ``None`` (or
+                none is given), nothing is written and a ``DEBUG`` message
+                is logged on the ``half_orm.relation`` logger. See
+                *Fundamentals*, "NULL vs None".
 
         Returns:
             list[dict] | None: the updated rows if ``*args`` was provided,
