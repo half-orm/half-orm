@@ -20,6 +20,7 @@ Example:
 """
 
 import importlib
+import logging
 import os
 import re
 import sys
@@ -35,7 +36,6 @@ from psycopg.rows import dict_row
 from half_orm import model_errors
 from half_orm import naming
 from half_orm import pg_meta
-from half_orm import utils
 from half_orm.relation_factory import factory, register_class
 
 CONF_DIR = os.path.abspath(environ.get('HALFORM_CONF_DIR', '/etc/half_orm'))
@@ -185,6 +185,25 @@ def _module_is_absent(exc, module_path):
     if not name:
         return False
     return module_path == name or module_path.startswith(f'{name}.')
+
+
+_LOGGER = logging.getLogger(__name__)
+
+
+def _report_failed_query(exc, query, values):
+    """Attach the failed query to ``exc`` and log it at DEBUG level.
+
+    Nothing is written to stderr: the exception is the error report, and
+    the caller decides what to do with it. On Python 3.11 and later the
+    query travels with the exception as a note, shown in the traceback of
+    an uncaught exception, silent when the caller catches it. Parameters
+    are described by shape, never disclosed (see ``_describe_values``).
+    """
+    text = (f"Query execution failed:\nquery: {query}\n"
+            f"values: {_describe_values(values)}")
+    if hasattr(exc, 'add_note'):
+        exc.add_note(text)
+    _LOGGER.debug(text)
 
 
 def _describe_values(values):
@@ -765,12 +784,6 @@ class Model:
         """
         values = self._unwrap_values(values)
 
-        def _log_error():
-            # See _execute_query: parameters are described, never disclosed.
-            utils.error(
-                f"Query execution failed:\nquery: {query}\n"
-                f"values: {_describe_values(values)}\n")
-
         # See _execute_query: a connection lost inside a transaction is not
         # replaced behind the caller's back, the retry would commit on its own.
         in_transaction = self.__aconn is not None and not self.__aconn.autocommit
@@ -790,11 +803,11 @@ class Model:
                 cursor = self._aconnection.cursor(row_factory=dict_row)
                 await cursor.execute(query, values)
             except psycopg.Error as exc:
-                _log_error()
-                raise exc
+                _report_failed_query(exc, query, values)
+                raise
         except psycopg.Error as exc:
-            _log_error()
-            raise exc
+            _report_failed_query(exc, query, values)
+            raise
         return cursor
 
     async def aexecute_query(self, query, values=None):
@@ -984,14 +997,14 @@ class Model:
                 raise
             self.ping()
             cursor = self._connection.cursor(row_factory=dict_row)
-            cursor.execute(query, values)
+            try:
+                cursor.execute(query, values)
+            except psycopg.Error as exc:
+                _report_failed_query(exc, query, values)
+                raise
         except psycopg.Error as exc:
-            # Shapes only: a failing query must never write its parameters —
-            # passwords, tokens, personal data — to the logs.
-            utils.error(
-                f"Query execution failed:\nquery: {query}\n"
-                f"values: {_describe_values(values)}\n")
-            raise exc
+            _report_failed_query(exc, query, values)
+            raise
         return cursor
 
     def __check_not_crud_only(self):

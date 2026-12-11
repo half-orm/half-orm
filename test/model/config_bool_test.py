@@ -74,11 +74,14 @@ class TestDescribeValues(TestCase):
 
 
 class TestErrorOutputRedaction(TestCase):
-    "End-to-end: the stderr written by a failing query must not carry values."
+    """A failing query writes nothing to stderr (#58); the query goes with
+    the exception (a note, Python 3.11+) and to the DEBUG log, its values
+    described by shape, never disclosed."""
 
     def test_failing_query_does_not_log_its_parameters(self):
         import contextlib
         import io
+        import sys
 
         import psycopg
 
@@ -86,11 +89,17 @@ class TestErrorOutputRedaction(TestCase):
 
         secret = 'SUPER_SECRET_TOKEN'
         err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            with self.assertRaises(psycopg.Error):
+        with contextlib.redirect_stderr(err), \
+                self.assertLogs('half_orm.model', level='DEBUG') as logs:
+            with self.assertRaises(psycopg.Error) as raised:
                 halftest.model.execute_query(
                     'select * from no_such_table where x = %s', (secret,))
-        written = err.getvalue()
-        self.assertIn('Query execution failed', written)
-        self.assertNotIn(secret, written)
-        self.assertIn(f'str[{len(secret)}]', written)
+        self.assertEqual(err.getvalue(), '')
+        reports = list(logs.output)
+        if sys.version_info >= (3, 11):
+            reports.append('\n'.join(raised.exception.__notes__))
+        for written in reports:
+            self.assertIn('Query execution failed', written)
+            self.assertIn('no_such_table', written)
+            self.assertNotIn(secret, written)
+            self.assertIn(f'str[{len(secret)}]', written)

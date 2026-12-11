@@ -146,6 +146,15 @@ comparator being checked, but `('like', '%')` where a single value was
 expected matches every row. Pass such input through `str()`, or validate its
 type, before it becomes a constraint.
 
+## A failing query keeps its values to itself
+
+Query parameters routinely carry passwords, tokens and personal data. When a
+query fails, halfORM writes nothing to stderr: the exception is the report.
+On Python 3.11 and later it carries a note with the query and the shape of
+its values (`(str[19], int, NULL)`), never the values; the same text goes to
+the `half_orm.model` logger at `DEBUG` level. To see the interpolated query
+while debugging, use `Model.sql_trace = True` or `ho_mogrify()`.
+
 ## Trusted by design
 
 Two things are part of halfORM's trusted computing base. Neither is a defect;

@@ -62,3 +62,34 @@ class TestACallProcedure(IsolatedAsyncioTestCase):
         "acall_procedure raises RuntimeError when both args and kwargs are given."
         with self.assertRaises(RuntimeError):
             await model.acall_procedure('public._ho_test_noop', 1, x=2)
+
+class TestAFailedQuery(IsolatedAsyncioTestCase):
+    "A failing async query writes nothing to stderr (#58)."
+
+    async def asyncSetUp(self):
+        await model.aconnect()
+
+    async def asyncTearDown(self):
+        await model.adisconnect()
+
+    async def test_failing_query_is_reported_with_the_exception(self):
+        import contextlib
+        import io
+        import sys
+
+        import psycopg
+
+        secret = 'SUPER_SECRET_TOKEN'
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), \
+                self.assertLogs('half_orm.model', level='DEBUG') as logs:
+            with self.assertRaises(psycopg.Error) as raised:
+                await model.aexecute_query(
+                    'select * from no_such_table where x = %s', (secret,))
+        self.assertEqual(err.getvalue(), '')
+        reports = list(logs.output)
+        if sys.version_info >= (3, 11):
+            reports.append('\n'.join(raised.exception.__notes__))
+        for written in reports:
+            self.assertIn('no_such_table', written)
+            self.assertNotIn(secret, written)

@@ -1,5 +1,18 @@
 # Unreleased
 
+## Changes
+
+- A failing query no longer writes `half-orm ERROR: Query execution failed`
+  to stderr, in ANSI colors, before the exception is raised: a caller that
+  expected and caught the failure could not silence it, and the color
+  codes ended up in log files. The query and the shape of its values
+  (never the values) now travel with the exception as a note, on Python
+  3.11 and later, shown in the traceback of an uncaught exception; the
+  same text is logged at `DEBUG` level on the `half_orm.model` logger.
+  Sync and async queries alike; the sync retry after a lost connection,
+  which reported nothing, now does too. Code that read the message from
+  stderr should read the exception's notes or the logger (#58).
+
 ## Features
 
 - `ho_update` logs a `DEBUG` message on the `half_orm.relation` logger when
