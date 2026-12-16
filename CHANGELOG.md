@@ -1,5 +1,7 @@
 # Unreleased
 
+# 2.3.0 (2026-12-16)
+
 ## Changes
 
 - A failing query no longer writes `half-orm ERROR: Query execution failed`
@@ -94,6 +96,17 @@
   JSON `null`, clears nothing; write `NULL` instead. The docstrings of
   `ho_insert` and `ho_update`, which said "`None` values are silently
   ignored", and the quick reference say so too (#57).
+
+* docs: instructions for coding assistants working on a halfORM project (#64) (80a923ff)
+* docs: remove doc/, the obsolete documentation of hop (b60129e4)
+* docs: ho_order_by, ho_limit and ho_offset, removed in 1.0.0, replaced in the docs (#63) (bfc0ec55)
+* docs: good practices, habits to leave at the door (#62) (c3f142a5)
+* docs(testing): testing a project developed from its SQL model (#61) (b49160e4)
+* feat(testing): rollback / arollback, a test in a transaction rolled back (#60) (a888ec01)
+* feat(testing): rejected / arejected, assert a refusal by a constraint (#59) (ddee5371)
+* CI: remove PostgreSQL 9.6 from the tests. Add Pg 19. (967e191d)
+* fix(model): failed queries reported with the exception, not on stderr (#58) (ccb0c9ac)
+* feat(relation): document None as "not provided", debug log on empty ho_update (#57) (efee8416)
 
 # 2.2.0 (2026-12-04)
 
