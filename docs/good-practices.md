@@ -9,13 +9,23 @@ give wrong results without any error.
 This page lists them, one per section: the habit, why one has it, what to
 do here, and where the reference documentation develops it. It is short on
 purpose. Point your contributors to it, and the instructions of your coding
-assistant (`CLAUDE.md`, `AGENTS.md`, …): an assistant has the same habits,
-learned from the same code.
+assistant: an assistant has the same habits, learned from the same code.
 
 The examples use the [Simple Blog](examples/blog.md) schema: `actor.user`,
 `blog.post`, `blog.comment`, `blog.comment_type`.
 
 ## In short
+
+The thirteen habits, one line each. The block is ready to paste into the
+instructions your coding assistant reads in your project (`AGENTS.md`, the
+common convention, or `CLAUDE.md` for Claude Code): these files are loaded
+at the start of every session, while a link is followed only when the
+assistant thinks of it, if it can. The link gives it the reasons and the
+examples.
+
+```markdown
+This project uses halfORM. Follow its good practices:
+https://half-orm.github.io/half-orm/latest/good-practices/
 
 1. Put queries on the relation class they describe, not in a service layer.
 2. Write your business code in the relation classes; they are not plumbing.
@@ -30,6 +40,10 @@ The examples use the [Simple Blog](examples/blog.md) schema: `actor.user`,
 11. Aggregates and complex queries go in a view or a function.
 12. Name the foreign keys you use (`Fkeys`, `fk_` / `rfk_`).
 13. The schema changes in SQL, never from Python.
+```
+
+For tools that read documentation sites, this one has an index at
+[`llms.txt`](https://half-orm.github.io/half-orm/latest/llms.txt).
 
 ## 1. No repository layer
 

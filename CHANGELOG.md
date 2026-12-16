@@ -45,6 +45,13 @@
 
 ## Documentation
 
+- Instructions for coding assistants working on a halfORM project. The
+  "In short" list of the good practices is now a block ready to paste into
+  a project's `AGENTS.md` or `CLAUDE.md`: a line saying the project uses
+  halfORM, the link to the page, the thirteen habits. The list is the
+  instruction, loaded at every session; the link gives the reasons. The
+  documentation site gets an `llms.txt` index, good practices first,
+  written by hand (#64).
 - The documentation still called `ho_order_by()`, `ho_limit()` and
   `ho_offset()`, removed in 1.0.0: every such example raised
   `AttributeError`. They now pass `order_by`, `limit` and `offset` to
