@@ -2101,17 +2101,16 @@
 <a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a># Comparison operators
 <a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>recent_posts = Post(published_at=('&gt;', '2024-01-01'))
 <a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
-<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a># Chaining operations
-<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>query = (Post(is_published=True)
-<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>         .ho_order_by('published_at DESC')
-<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>         .ho_limit(5))
-<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>
-<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>for post in query.ho_select('title', 'published_at'):
-<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>    print(f"{post['title']} - {post['published_at']}")
-<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>
-<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a># Working with views
-<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>for stats in AuthorStats().ho_select('name', 'post_count'):
-<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>    print(f"{stats['name']}: {stats['post_count']} posts")
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a># Ordering and pagination: arguments of the executor
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>query = Post(is_published=True)
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>for post in query.ho_select('title', 'published_at',
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>                            order_by='published_at desc', limit=5):
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>    print(f"{post['title']} - {post['published_at']}")
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a># Working with views
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>for stats in AuthorStats().ho_select('name', 'post_count'):
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>    print(f"{stats['name']}: {stats['post_count']} posts")
 </code></pre></div></p>
 <h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
 <h3 id="null-vs-none">NULL vs None<a class="headerlink" href="#null-vs-none" title="Permanent link">&para;</a></h3>
@@ -2124,14 +2123,14 @@
 <a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">Author</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">NULL</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="builder-vs-executor-pattern">Builder vs Executor Pattern<a class="headerlink" href="#builder-vs-executor-pattern" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># ✅ Build query first</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">query</span> <span class="o">=</span> <span class="n">Post</span><span class="p">(</span><span class="n">is_published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">ho_order_by</span><span class="p">(</span><span class="s1">'title'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># ✅ Build the predicate first</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">query</span> <span class="o">=</span> <span class="n">Post</span><span class="p">(</span><span class="n">is_published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># ✅ Then execute</span>
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">results</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">ho_select</span><span class="p">(</span><span class="s1">'title'</span><span class="p">)</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># ✅ Then execute, ordering the result</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">results</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">ho_select</span><span class="p">(</span><span class="s1">'title'</span><span class="p">,</span> <span class="n">order_by</span><span class="o">=</span><span class="s1">'title'</span><span class="p">)</span>
 <a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
-<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># ❌ Cannot chain after execution</span>
-<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="c1"># results.ho_order_by('date')  # Error!</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># ❌ A generator of rows is not a relation: build before executing</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="c1"># results.ho_count()  # AttributeError</span>
 </code></pre></div>
 <h2 id="extensions-test-example">Extensions (Test Example)<a class="headerlink" href="#extensions-test-example" title="Permanent link">&para;</a></h2>
 <p>halfORM 0.16 introduces an extensible architecture. Try it with the test extension:</p>
@@ -2234,7 +2233,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 3, 2026 14:42:17 UTC">September 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 16:55:29 UTC">December 16, 2026</span>
   </span>
 
     
