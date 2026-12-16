@@ -45,6 +45,17 @@
 
 ## Documentation
 
+- Guide "Testing a halfORM project", rewritten around four levels, on the
+  Simple Blog example, none of which mocks a relation: the model's
+  constraints (`rejected`), predicates (without running a query), business
+  methods that write (in a transaction rolled back by `rollback`, with the
+  translation of a refusal), and external services, the only thing faked,
+  passed as a parameter and called through `after_commit`. It states what a
+  rolled-back test does not see. Guide "Error handling": constraint
+  violations, their psycopg classes and SQLSTATEs, `exc.diag`, why a
+  method that translates a refusal runs in a savepoint, deferred
+  constraints. The API page of `half_orm.testing` gets a "With a database"
+  section; both guides are in the navigation (#61).
 - `None` means "not provided" in every method, stated once for all: no
   constraint in a predicate, column left out by `ho_insert` (its `DEFAULT`
   applies), column left unchanged by `ho_update`. The fundamentals'

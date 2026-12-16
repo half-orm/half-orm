@@ -162,6 +162,10 @@ nav:
     - Delete Your Repository Layer: essays/predicate-locality.md
     - halfORM vs SQLAlchemy Core vs Django ORM: essays/comparison.md
     - Git Is the Migration Tool: essays/git-is-the-migration-tool.md
+  # Only the guides that have content; the others are still skeletons.
+  - Guides:
+    - Testing a halfORM project: guides/testing.md
+    - Error handling: guides/error-handling.md
   - API Reference:
     - Quick reference: api/index.md
     - Model: api/model.md
