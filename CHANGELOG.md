@@ -15,6 +15,19 @@
 
 ## Features
 
+- `half_orm.testing.rejected(model, constraint=..., kind=..., column=...)`
+  and its async counterpart `arejected` assert that a block is refused by
+  a constraint of the database, to test the model's `UNIQUE`, foreign
+  keys, `NOT NULL`, `CHECK` and `EXCLUDE` without any business code. The
+  block runs in a transaction that is always undone (a savepoint inside an
+  open transaction, which stays usable after the refusal); deferred
+  constraints are checked at the end of the block. It fails with both
+  names when another constraint refuses the block ("rejected by
+  person_last_name_key (unique), expected constraint='post'") and when the
+  block goes through; any other exception propagates. `column` names the
+  column of a `NOT NULL` violation, which PostgreSQL leaves unnamed.
+  `violated_constraint(exc)` returns `(kind, name)` for the business code
+  that translates a refusal (#59).
 - `ho_update` logs a `DEBUG` message on the `half_orm.relation` logger when
   it has nothing to write: every value given is `None`, or none is given.
   The caller who meant SQL NULL finds out why the old value stayed in

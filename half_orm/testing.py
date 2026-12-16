@@ -20,7 +20,18 @@ Example::
 
     # check the review-type filter is present
     assert find_constraints(result, field='comment_type', value='review')
+
+The helpers of the second section run against a database: they assert that
+an operation is refused by one of the model's constraints
+(:func:`rejected`, :func:`arejected`), and tell which constraint refused it
+(:func:`violated_constraint`).
 """
+
+import contextlib
+
+import psycopg
+
+from half_orm.transaction import AsyncTransaction, Transaction
 
 
 def leaf_constraints(node):
@@ -388,3 +399,179 @@ def constraints_match(relation, *, table=None, field=None, comp='=', value=None)
         relation.ho_where_display(),
         table=table, field=field, comp=comp, value=value,
     ))
+
+# ---------------------------------------------------------------------------
+# With a database: the model's constraints
+# ---------------------------------------------------------------------------
+
+#: The kind of constraint behind each SQLSTATE of an integrity violation.
+CONSTRAINT_KINDS = {
+    '23505': 'unique',
+    '23503': 'foreign_key',
+    '23502': 'not_null',
+    '23514': 'check',
+    '23P01': 'exclusion',
+}
+
+
+def violated_constraint(exc):
+    """Return ``(kind, name)`` for the constraint that rejected an operation.
+
+    *kind* is one of ``'unique'``, ``'foreign_key'``, ``'not_null'``,
+    ``'check'``, ``'exclusion'`` (read from the SQLSTATE), ``None`` for
+    another integrity violation; *name* is the name of the constraint
+    (``exc.diag.constraint_name``). PostgreSQL does not name the constraint
+    of a ``NOT NULL`` violation: *name* is then ``None``, and the column is
+    in ``exc.diag.column_name``.
+
+    Meant for business code that translates a refusal of the database as
+    well as for tests: the model guarantees the rule, the code only says
+    what the refusal means.
+
+    Args:
+        exc (BaseException): any exception.
+
+    Returns:
+        tuple[str | None, str | None] | None: ``None`` when *exc* is not a
+        :class:`psycopg.IntegrityError`.
+
+    Example::
+
+        from half_orm.testing import violated_constraint
+
+        try:
+            Author(name=name, email=email).ho_insert()
+        except psycopg.IntegrityError as exc:
+            if violated_constraint(exc) == ('unique', 'author_email_key'):
+                raise EmailAlreadyUsed(email) from exc
+            raise
+
+    *New in version 2.3.0.*
+    """
+    if not isinstance(exc, psycopg.IntegrityError):
+        return None
+    return CONSTRAINT_KINDS.get(exc.sqlstate), exc.diag.constraint_name
+
+
+class _NotRejected(Exception):
+    "Raised inside the transaction of a block that went through, to undo it."
+
+
+def _expected(constraint, kind, column):
+    "Check the arguments of rejected(); return them as a readable criteria."
+    if constraint is None and kind is None and column is None:
+        raise ValueError("rejected() needs constraint, kind or column")
+    if kind is not None and kind not in CONSTRAINT_KINDS.values():
+        raise ValueError(
+            f"kind must be one of {sorted(CONSTRAINT_KINDS.values())}, got {kind!r}")
+    return ', '.join(
+        f'{key}={value!r}' for key, value in
+        (('constraint', constraint), ('kind', kind), ('column', column))
+        if value is not None)
+
+
+def _check_refusal(exc, constraint, kind, column, expected):
+    "Raise AssertionError if `exc` is not the refusal that was expected."
+    found_kind, found_name = violated_constraint(exc)
+    found_column = exc.diag.column_name
+    if ((constraint is None or found_name == constraint)
+            and (kind is None or found_kind == kind)
+            and (column is None or found_column == column)):
+        return
+    details = ', '.join(
+        str(item) for item in
+        (found_kind or exc.sqlstate,
+         found_column and f'column {found_column}')
+        if item)
+    raise AssertionError(
+        f"rejected by {found_name or 'an unnamed constraint'} ({details}), "
+        f"expected {expected}") from exc
+
+
+@contextlib.contextmanager
+def rejected(model, *, constraint=None, kind=None, column=None):
+    """Assert that the block is rejected by a constraint of the database.
+
+    The block runs in a transaction of *model* that is always undone: a
+    savepoint when a transaction is open, which stays usable after the
+    refusal, and otherwise a transaction rolled back. Constraints declared
+    ``DEFERRABLE INITIALLY DEFERRED``, normally checked at the COMMIT, are
+    checked at the end of the block (``SET CONSTRAINTS ALL IMMEDIATE``,
+    undone with the block); a deferred violation left by the enclosing
+    transaction before the block is then reported too.
+
+    At least one criterion is required; all those given must match.
+
+    Args:
+        model (Model): the model whose connection the block uses.
+        constraint (str | None): name of the constraint expected to reject
+            the block (``exc.diag.constraint_name``).
+        kind (str | None): ``'unique'``, ``'foreign_key'``, ``'not_null'``,
+            ``'check'`` or ``'exclusion'``.
+        column (str | None): column named by the refusal
+            (``exc.diag.column_name``). PostgreSQL does not name ``NOT NULL``
+            constraints: ``kind='not_null', column=...`` says which one.
+
+    Raises:
+        AssertionError: when the block goes through, or is rejected by
+            another constraint.
+        ValueError: when no criterion is given, or *kind* is unknown.
+
+    Any other exception raised by the block, including a database error
+    that is not an integrity violation, propagates unchanged.
+
+    Example::
+
+        from half_orm.testing import rejected
+
+        with rejected(blog, constraint='author_email_key'):
+            Author(name='Bob', email='alice@example.com').ho_insert()
+
+        with rejected(blog, kind='not_null', column='title'):
+            Post(content='no title').ho_insert()
+
+    *New in version 2.3.0.*
+    """
+    expected = _expected(constraint, kind, column)
+    try:
+        with Transaction(model):
+            yield
+            # Within the savepoint: rolling it back restores the deferred mode.
+            model._execute_query('SET CONSTRAINTS ALL IMMEDIATE')  # pylint: disable=protected-access
+            raise _NotRejected
+    except _NotRejected:
+        pass
+    except psycopg.IntegrityError as exc:
+        _check_refusal(exc, constraint, kind, column, expected)
+        return
+    raise AssertionError(f"not rejected, expected {expected}")
+
+
+@contextlib.asynccontextmanager
+async def arejected(model, *, constraint=None, kind=None, column=None):
+    """Async counterpart of :func:`rejected`, on the async connection.
+
+    The block runs in an :class:`~half_orm.transaction.AsyncTransaction` of
+    *model*, always undone, with the same criteria and the same failures.
+
+    Example::
+
+        from half_orm.testing import arejected
+
+        async with arejected(blog, kind='foreign_key'):
+            await Post(title='Hi', author_id=unknown_id).ho_ainsert()
+
+    *New in version 2.3.0.*
+    """
+    expected = _expected(constraint, kind, column)
+    try:
+        async with AsyncTransaction(model):
+            yield
+            await model._aexecute_query('SET CONSTRAINTS ALL IMMEDIATE')  # pylint: disable=protected-access
+            raise _NotRejected
+    except _NotRejected:
+        pass
+    except psycopg.IntegrityError as exc:
+        _check_refusal(exc, constraint, kind, column, expected)
+        return
+    raise AssertionError(f"not rejected, expected {expected}")
