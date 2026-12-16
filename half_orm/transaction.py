@@ -79,6 +79,7 @@ class Transaction:
                 'level': 0, 'model': model,
                 'sp_counter': 0, 'sp_stack': [],
                 'on_commit': [], 'on_rollback': [],
+                'rollback_on_exit': False,
             }
         self.__transaction = transactions[self.__id]
 
@@ -94,6 +95,8 @@ class Transaction:
             self.__transaction['sp_stack'].append(sp_name)
             with conn.cursor() as cur:
                 cur.execute(f'SAVEPOINT {sp_name}')
+        else:
+            self.__transaction['rollback_on_exit'] = False
         self.__transaction['level'] += 1
         # One frame of callbacks per open scope. Pushed last: nothing may fail
         # after this point, or `__exit__` would never pop them.
@@ -114,8 +117,10 @@ class Transaction:
             self.__settle(exc_type is None, on_commit, on_rollback)
         else:
             committed = False
+            rollback = exc_type is not None or self.__transaction['rollback_on_exit']
+            self.__transaction['rollback_on_exit'] = False
             try:
-                if exc_type is not None:
+                if rollback:
                     conn.rollback()
                 else:
                     conn.commit()
@@ -124,7 +129,8 @@ class Transaction:
                 # A failed COMMIT must reach the caller: silently rolling back
                 # would leave the application believing its work was persisted.
                 # A failed ROLLBACK, on the other hand, must not displace the
-                # exception the caller is already handling.
+                # exception the caller is already handling; a ROLLBACK asked
+                # for by `_rollback_on_exit`, with no exception, is reported.
                 if exc_type is None:
                     raise
             finally:
@@ -224,6 +230,32 @@ class Transaction:
             _run_callbacks(on_commit)
         else:
             _run_callbacks(on_rollback)
+
+    def _rollback_on_exit(self):
+        """End the open transaction with a ROLLBACK instead of the COMMIT.
+
+        Marks the outermost block: on its way out without an exception, it
+        rolls back, runs the :meth:`after_rollback` callbacks and drops the
+        :meth:`after_commit` ones, as if it had failed, but without raising.
+        Inner blocks keep releasing their savepoints. Used by
+        :func:`half_orm.testing.rollback`.
+
+        Raises:
+            RuntimeError: outside a transaction.
+        """
+        if not self.is_set():
+            raise RuntimeError('no transaction to roll back')
+        self.__transaction['rollback_on_exit'] = True
+
+    def _pending_after_commit(self):
+        """The :meth:`after_commit` callbacks queued in the open transaction.
+
+        Those that would run at the COMMIT if every open block ended now
+        without error, in registration order. Those of a rolled back
+        savepoint are gone already.
+        """
+        return [callback for frame in self.__transaction['on_commit']
+                for callback in frame]
 
     @property
     def level(self):
@@ -345,6 +377,7 @@ class AsyncTransaction:
                 'level': 0, 'model': model,
                 'sp_counter': 0, 'sp_stack': [],
                 'on_commit': [], 'on_rollback': [],
+                'rollback_on_exit': False,
             }
         self.__transaction = transactions[self.__id]
 
@@ -360,6 +393,8 @@ class AsyncTransaction:
             self.__transaction['sp_stack'].append(sp_name)
             async with conn.cursor() as cur:
                 await cur.execute(f'SAVEPOINT {sp_name}')
+        else:
+            self.__transaction['rollback_on_exit'] = False
         self.__transaction['level'] += 1
         # See Transaction.__enter__: one frame per open scope, pushed last.
         self.__transaction['on_commit'].append([])
@@ -379,8 +414,10 @@ class AsyncTransaction:
             await self.__settle(exc_type is None, on_commit, on_rollback)
         else:
             committed = False
+            rollback = exc_type is not None or self.__transaction['rollback_on_exit']
+            self.__transaction['rollback_on_exit'] = False
             try:
-                if exc_type is not None:
+                if rollback:
                     await conn.rollback()
                 else:
                     await conn.commit()
@@ -464,6 +501,17 @@ class AsyncTransaction:
             await _arun_callbacks(on_commit)
         else:
             await _arun_callbacks(on_rollback)
+
+    def _rollback_on_exit(self):
+        "Async counterpart of :meth:`Transaction._rollback_on_exit`."
+        if not self.is_set():
+            raise RuntimeError('no transaction to roll back')
+        self.__transaction['rollback_on_exit'] = True
+
+    def _pending_after_commit(self):
+        "Async counterpart of :meth:`Transaction._pending_after_commit`."
+        return [callback for frame in self.__transaction['on_commit']
+                for callback in frame]
 
     @property
     def level(self):

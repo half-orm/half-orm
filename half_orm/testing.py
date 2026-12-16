@@ -21,10 +21,11 @@ Example::
     # check the review-type filter is present
     assert find_constraints(result, field='comment_type', value='review')
 
-The helpers of the second section run against a database: they assert that
-an operation is refused by one of the model's constraints
-(:func:`rejected`, :func:`arejected`), and tell which constraint refused it
-(:func:`violated_constraint`).
+The helpers of the second section run against a database: they run a test
+in a transaction rolled back at the end (:func:`rollback`,
+:func:`arollback`), assert that an operation is refused by one of the
+model's constraints (:func:`rejected`, :func:`arejected`), and tell which
+constraint refused it (:func:`violated_constraint`).
 """
 
 import contextlib
@@ -575,3 +576,123 @@ async def arejected(model, *, constraint=None, kind=None, column=None):
         _check_refusal(exc, constraint, kind, column, expected)
         return
     raise AssertionError(f"not rejected, expected {expected}")
+
+
+class RolledBack:
+    """What :func:`rollback` and :func:`arollback` yield.
+
+    Attributes:
+        after_commit (list): the ``after_commit`` callbacks registered so far
+            in the transaction, in registration order; after the block,
+            those it ended with. None of them runs, nothing being committed:
+            a test checks here that one would have run, and may call it.
+    """
+
+    def __init__(self, transaction):
+        self.__transaction = transaction
+        self.__final = None
+
+    @property
+    def after_commit(self):
+        if self.__final is not None:
+            return list(self.__final)
+        return self.__transaction._pending_after_commit()  # pylint: disable=protected-access
+
+    def _close(self):
+        "Keep the pending callbacks: the transaction drops them on exit."
+        self.__final = self.after_commit
+
+
+def _outermost(transaction, name):
+    "Refuse to open `name` inside a transaction it could not roll back."
+    if transaction.is_set():
+        raise RuntimeError(
+            f"{name}() must open the outermost transaction: one is already open")
+
+
+@contextlib.contextmanager
+def rollback(model):
+    """Run the block in a transaction of *model* rolled back at the end.
+
+    For tests that write: whatever the block does in the database is undone,
+    whether it ends normally or with an exception, which propagates. The
+    transactions of the code under test become savepoints of this one: an
+    exception still rolls back to the savepoint, as it would roll back the
+    transaction, but their COMMIT commits nothing, so a test cannot see the
+    rows from another connection.
+
+    ``after_commit`` callbacks never run, nothing being committed: they are
+    listed in the ``after_commit`` attribute of the yielded object.
+    ``after_rollback`` callbacks run at the end, as for any rollback.
+
+    Isolation holds for everything that goes through the model's connection
+    in this thread. Code that calls ``commit()`` on the connection itself,
+    or that works from another thread, escapes it.
+
+    Args:
+        model (Model): the model whose connection the block uses.
+
+    Yields:
+        RolledBack: lists the pending ``after_commit`` callbacks.
+
+    Raises:
+        RuntimeError: when a transaction of *model* is already open in this
+            thread: it would be the one to decide, and could commit.
+
+    Example::
+
+        from half_orm.testing import rollback
+
+        def test_publish():
+            with rollback(blog) as tx:
+                post = Author(name='Alice').publish('Hello')
+                assert len(tx.after_commit) == 1
+            # whatever publish() wrote is gone
+
+    A pytest fixture (half_orm does not depend on pytest)::
+
+        @pytest.fixture
+        def db():
+            with rollback(blog):
+                yield blog
+
+    *New in version 2.3.0.*
+    """
+    transaction = Transaction(model)
+    _outermost(transaction, 'rollback')
+    with transaction:
+        transaction._rollback_on_exit()  # pylint: disable=protected-access
+        rolled_back = RolledBack(transaction)
+        try:
+            yield rolled_back
+        finally:
+            rolled_back._close()  # pylint: disable=protected-access
+
+
+@contextlib.asynccontextmanager
+async def arollback(model):
+    """Async counterpart of :func:`rollback`, on the async connection.
+
+    A model has one async connection, which every ``ho_a*`` call uses: the
+    code under test, including tasks it runs concurrently on the same
+    model, works inside this transaction.
+
+    Example::
+
+        from half_orm.testing import arollback
+
+        async def test_publish():
+            async with arollback(blog) as tx:
+                await Author(name='Alice').apublish('Hello')
+
+    *New in version 2.3.0.*
+    """
+    transaction = AsyncTransaction(model)
+    _outermost(transaction, 'arollback')
+    async with transaction:
+        transaction._rollback_on_exit()  # pylint: disable=protected-access
+        rolled_back = RolledBack(transaction)
+        try:
+            yield rolled_back
+        finally:
+            rolled_back._close()  # pylint: disable=protected-access

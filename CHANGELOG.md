@@ -28,6 +28,16 @@
   column of a `NOT NULL` violation, which PostgreSQL leaves unnamed.
   `violated_constraint(exc)` returns `(kind, name)` for the business code
   that translates a refusal (#59).
+- `half_orm.testing.rollback(model)` and its async counterpart `arollback`
+  run a test in a transaction rolled back at the end, whether the test
+  ends normally or with an exception: the rows it writes are gone, with no
+  deletion by hand. The transactions of the code under test become
+  savepoints, so their COMMIT commits nothing. `after_commit` callbacks
+  never run and are listed in `tx.after_commit`, for a test to check that
+  one would have run; `after_rollback` callbacks run. Opening one inside a
+  transaction already open raises `RuntimeError`. The outermost
+  `Transaction` / `AsyncTransaction` can now end with a ROLLBACK without
+  an exception (private `_rollback_on_exit()`) (#60).
 - `ho_update` logs a `DEBUG` message on the `half_orm.relation` logger when
   it has nothing to write: every value given is `None`, or none is given.
   The caller who meant SQL NULL finds out why the old value stayed in
