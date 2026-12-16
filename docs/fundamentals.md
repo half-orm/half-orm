@@ -18,12 +18,35 @@ halfORM takes a **database-first** approach where your PostgreSQL schema is the 
 -- ✅ halfORM approach: Schema exists, code adapts
 -- 1. Design schema in SQL
 CREATE DATABASE blog_tutorial;
+CREATE SCHEMA blog;
 CREATE TABLE blog.author (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) UNIQUE NOT NULL
+    id         serial PRIMARY KEY,
+    first_name text NOT NULL,
+    last_name  text NOT NULL,
+    email      text UNIQUE NOT NULL,
+    bio        text,
+    birth_date date,
+    is_active  boolean NOT NULL DEFAULT true
+);
+CREATE TABLE blog.post (
+    id           serial PRIMARY KEY,
+    title        text NOT NULL,
+    content      text,
+    author_id    integer REFERENCES blog.author(id),
+    view_count   integer NOT NULL DEFAULT 0,
+    published_at timestamptz,
+    is_published boolean NOT NULL DEFAULT false
+);
+CREATE TABLE blog.comment (
+    id          serial PRIMARY KEY,
+    content     text NOT NULL,
+    post_id     integer REFERENCES blog.post(id),
+    author_id   integer REFERENCES blog.author(id),
+    is_approved boolean NOT NULL DEFAULT false
 );
 ```
+
+The examples on this page use these three tables.
 
 And then:
 
@@ -56,14 +79,16 @@ Author = blog.get_relation_class('blog.author')  # Adapts to your schema
 halfORM generates SQL that you can inspect and understand:
 
 ```python
-query = Author(is_active=True).ho_order_by('name')
+query = Author(is_active=True)
 
 # See exactly what SQL will be executed
 query.ho_mogrify()  # Sets the object to print the SQL when executed (debugging purpose)
 
 # Execute when ready
-results = list(query)
-# Output: SELECT * FROM "blog"."author" WHERE "is_active" = TRUE ORDER BY "name"
+results = list(query.ho_select('last_name', order_by='last_name'))
+# Output (abridged):
+# select r1."last_name" from "blog"."author" as r1
+# where (r1."is_active" = true::bool) order by "last_name"
 ```
 
 **Benefits:**
@@ -86,16 +111,20 @@ Author = blog.get_relation_class('blog.author')
 # 🎯 Declaration phase - no SQL executed yet
 authors = Author(is_active=True)
 gmail_authors = Author(email=('ilike', '%@gmail.com'))
-ordered_authors = authors.ho_order_by('last_name')
+active_gmail_authors = authors & gmail_authors
 
 # ⚡ Execution phase - SQL runs now
-for author in ordered_authors:  # Query executes here
+for author in active_gmail_authors.ho_select(order_by='last_name'):  # Query executes here
     print(author['first_name'])
 
 # Alternative execution methods
-author_list = list(ordered_authors)  # Executes here
-author_count = ordered_authors.ho_count()  # Executes here
+author_list = list(active_gmail_authors)  # Executes here
+author_count = active_gmail_authors.ho_count()  # Executes here
 ```
+
+Ordering, `limit` and `offset` are arguments of the executor
+(`ho_select(order_by=..., limit=..., offset=...)`): they shape one result,
+and leave the predicate as it is.
 
 ### Lazy Evaluation
 
@@ -104,16 +133,16 @@ Queries are **lazy** - they only execute when you actually need the data:
 ```python
 # These build intentions (no SQL executed)
 authors = Author(is_active=True)
-posts = Post(is_published=True).ho_order_by('published_at DESC')
+posts = Post(is_published=True)
 comments = Comment(is_approved=True)
 
 # These execute SQL
 list(authors)           # SELECT executed
-for post in posts:      # SELECT executed
+for post in posts.ho_select(order_by='published_at desc'):  # SELECT executed
     pass
 posts.ho_count()        # COUNT executed
 posts.ho_is_empty()     # EXISTS executed
-next(posts.ho_limit(1)) # SELECT LIMIT 1 executed
+next(posts.ho_select(limit=1), None)  # SELECT ... LIMIT 1 executed
 ```
 
 ### Method Categories: Builders vs Executors
@@ -122,71 +151,85 @@ halfORM methods fall into two distinct categories:
 
 #### 🔧 **Query Builders** (Lazy - Return new relation objects)
 
-```python
-# These methods build query intentions without executing SQL
-authors = Author(is_active=True)           # Filter
-ordered = authors.ho_order_by('name')      # Order
-limited = ordered.ho_limit(10)             # Limit
-filtered = limited.ho_offset(5)            # Offset
+The builders are the constructor, the set operators and foreign key
+navigation (`post.fk_author()`, see [FKey](api/fkey.md)). Each returns a
+new predicate; none runs SQL.
 
-# Chain them together
-query = (Author(is_active=True)
-         .ho_order_by('name')
-         .ho_limit(10)
-         .ho_offset(5))  # Still no SQL executed!
+```python
+# These build query intentions without executing SQL
+active = Author(is_active=True)                  # Constructor: a predicate
+gmail = Author(email=('ilike', '%@gmail.com'))
+query = active & gmail                           # Set operators: &, |, -
+not_gmail = active - gmail
 ```
 
 #### ⚡ **Query Executors** (Eager - Execute SQL immediately)
 
 ```python
 # These methods execute SQL and return results
-results = query.ho_select('name', 'email')  # Returns generator - SQL executes NOW
-count = query.ho_count()                    # Returns int - SQL executes NOW
-exists = query.ho_is_empty()                # Returns bool - SQL executes NOW
-
-# ❌ IMPORTANT: Once executed, you cannot chain more builders!
-results = Author().ho_select('name')        # This is a generator
-# results.ho_order_by('name')  # ❌ ERROR! Can't modify a generator
+results = query.ho_select('last_name', 'email')  # Returns generator - SQL executes on iteration
+count = query.ho_count()                         # Returns int - SQL executes NOW
+empty = query.ho_is_empty()                      # Returns bool - SQL executes NOW
 ```
+
+Ordering and pagination are arguments of the executor, not builders: they
+shape the result of one execution and do not change the predicate, so the
+same `query` can be counted, ordered another way or paginated without being
+rebuilt (see [A Relation Is a Predicate](essays/relation-as-predicate.md#consequence-4-deferred-execution-with-a-short-list-of-terminals)).
+
+```python
+page_2 = query.ho_select('last_name', 'email',
+                         order_by='last_name, first_name', limit=10, offset=10)
+
+# ❌ IMPORTANT: Once executed, you hold rows, not a relation
+results = Author().ho_select('last_name')   # This is a generator of dicts
+# results & gmail  # ❌ ERROR! A generator is not a predicate
+```
+
+*Changed in version 1.0.0: `ho_order_by()`, `ho_limit()` and `ho_offset()`
+no longer exist; pass `order_by`, `limit` and `offset` to `ho_select()` (see
+[Breaking changes](breaking-changes.md)).*
 
 #### 🔄 **The Right Pattern**
 
 ```python
-# ✅ Build first, execute last
-query = (Author(is_active=True)
-         .ho_order_by('name DESC')
-         .ho_limit(10))
+# ✅ Build the predicate first
+query = Author(is_active=True) & Author(email=('ilike', '%@gmail.com'))
 
-# Then execute
-for author in query.ho_select('name', 'email'):  # SQL executes here
-    print(f"{author['name']}: {author['email']}")
+# Then execute, choosing order and size of the result
+for author in query.ho_select('last_name', 'email', order_by='last_name desc', limit=10):
+    print(f"{author['last_name']}: {author['email']}")
 ```
 
 ### The Singleton Pattern
 
-A singleton is defined when all primary key fields are set with the '='
-comparator. No database query is performed: the check is purely on the
-intention (the constraints set on the relation object).
+A singleton is defined when all the columns of the primary key, or of a
+unique not-null key, are set with the '=' comparator. No database query is
+performed: the check is purely on the intention (the constraints set on the
+relation object).
 
-When a method must operate on exactly one row, use the `@singleton` or `ho_assert_is_a_singleton`:
+When a method must operate on exactly one row, use the `@singleton`
+decorator or `ho_assert_is_singleton()`:
 
 ```python
 from half_orm.relation import singleton
 
 class Author(blog.get_relation_class('blog.author')):
+    Fkeys = {'rfk_posts': '_reverse_fkey_blog_tutorial_blog_post_author_id'}
+
     @singleton
     def publish_all_drafts(self):
         """Publishes all draft posts for this specific author."""
-        Post(author_id=self['id'], is_published=False).ho_update(is_published=True)
+        self.rfk_posts(is_published=False).ho_update(is_published=True)
 ```
 
 Each guarantee that `self` defines a singleton, raising `NotASingletonError` otherwise:
 
 ```python
-# ✅ Exactly one author defined → method executes
+# ✅ email is UNIQUE NOT NULL: one author at most → method executes
 Author(email='alice@example.com').ho_assert_is_singleton().ho_delete()
 
-# ❌ Zero or multiple results → NotASingletonError
+# ❌ is_active is not a key: not a singleton → NotASingletonError
 Author(is_active=True).ho_assert_is_singleton().ho_delete()
 ```
 
@@ -590,10 +633,7 @@ author.ho_insert()      # Insert record
 author.ho_update()      # Update record
 author.ho_delete()      # Delete record
 author.ho_count()       # Count records
-author.ho_select()      # Select with column specification
-author.ho_order_by()    # Add ordering
-author.ho_limit()       # Add limit
-author.ho_offset()      # Add offset
+author.ho_select()      # Select: columns, order_by, limit, offset
 author.ho_is_empty()    # Check if result set is empty
 
 class Author(blog.get_relation_class('blog.author')):
@@ -634,9 +674,8 @@ GROUP BY a.id;
 AuthorStats = blog.get_relation_class('blog.author_stats')
 
 # Simple and efficient
-top_authors = (AuthorStats(post_count=('>', 5))
-               .ho_order_by('avg_post_views DESC')
-               .ho_limit(10))
+top_authors = AuthorStats(post_count=('>', 5)).ho_select(
+    order_by='avg_post_views desc', limit=10)
 ```
 
 ### When to Use SQL Functions

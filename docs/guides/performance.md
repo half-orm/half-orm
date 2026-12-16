@@ -43,7 +43,7 @@ async def dashboard_data(user_id: int):
 
     profile, recent_orders, order_count = await asyncio.gather(
         person.ho_aselect(),
-        orders.ho_order_by('created_at desc').ho_limit(5).ho_aselect(),
+        orders.ho_aselect(order_by='created_at desc', limit=5),
         orders.ho_acount(),
     )
     return profile, recent_orders, order_count
@@ -86,7 +86,7 @@ Always constrain large result sets to avoid fetching more rows than needed:
 
 ```python
 # Limit result size
-recent = Person().ho_order_by('created_at desc').ho_limit(100).ho_select()
+recent = Person().ho_select(order_by='created_at desc', limit=100)
 
 # Check before fetching
 if not Person(email='user@example.com').ho_is_empty():

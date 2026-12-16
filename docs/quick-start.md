@@ -259,12 +259,11 @@ gmail_authors = Author(email=('ilike', '%@gmail.com'))
 # Comparison operators
 recent_posts = Post(published_at=('>', '2024-01-01'))
 
-# Chaining operations
-query = (Post(is_published=True)
-         .ho_order_by('published_at DESC')
-         .ho_limit(5))
+# Ordering and pagination: arguments of the executor
+query = Post(is_published=True)
 
-for post in query.ho_select('title', 'published_at'):
+for post in query.ho_select('title', 'published_at',
+                            order_by='published_at desc', limit=5):
     print(f"{post['title']} - {post['published_at']}")
 
 # Working with views
@@ -287,14 +286,14 @@ Author(email=NULL)
 
 ### Builder vs Executor Pattern
 ```python
-# ✅ Build query first
-query = Post(is_published=True).ho_order_by('title')
+# ✅ Build the predicate first
+query = Post(is_published=True)
 
-# ✅ Then execute
-results = query.ho_select('title')
+# ✅ Then execute, ordering the result
+results = query.ho_select('title', order_by='title')
 
-# ❌ Cannot chain after execution
-# results.ho_order_by('date')  # Error!
+# ❌ A generator of rows is not a relation: build before executing
+# results.ho_count()  # AttributeError
 ```
 
 ## Extensions (Test Example)

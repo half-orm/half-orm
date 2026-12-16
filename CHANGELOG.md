@@ -45,6 +45,20 @@
 
 ## Documentation
 
+- The documentation still called `ho_order_by()`, `ho_limit()` and
+  `ho_offset()`, removed in 1.0.0: every such example raised
+  `AttributeError`. They now pass `order_by`, `limit` and `offset` to
+  `ho_select` / `ho_aselect` (fundamentals, quick start, performance
+  guide, GitLab example). The fundamentals' "Builders vs Executors" no
+  longer presents ordering and pagination as builders: the builders are
+  the constructor, the set operators and foreign key navigation; ordering
+  and pagination belong to the executor and leave the predicate as it is.
+  The schema at the top of the fundamentals now declares the three tables
+  and the columns its examples use. In "The Singleton Pattern", a unique
+  not-null key makes a singleton too (as the example with `email`
+  showed), `ho_assert_is_a_singleton` was a name that does not exist, and
+  `self['id']` on a relation, which cannot be indexed, gives way to
+  navigation: `self.rfk_posts(is_published=False).ho_update(...)` (#63).
 - "Good practices: habits to leave at the door": one page on the habits
   developers bring from ORMs built the other way round (a repository
   layer, empty relation classes, loops over ids, read-then-write, checks
