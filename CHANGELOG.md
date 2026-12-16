@@ -45,6 +45,15 @@
 
 ## Documentation
 
+- "Good practices: habits to leave at the door": one page on the habits
+  developers bring from ORMs built the other way round (a repository
+  layer, empty relation classes, loops over ids, read-then-write, checks
+  in Python, `None` for NULL, mocked relations, side effects before the
+  COMMIT…) and what to do instead, each linked to the page that develops
+  it. Linked from the README, the home page, and the navigation, right
+  after "Learn in half an hour"; and from the tutorial (custom classes,
+  last step), the quick reference, the fundamentals, the Simple Blog
+  example and the essay on the repository layer (#62).
 - Guide "Testing a halfORM project", rewritten around four levels, on the
   Simple Blog example, none of which mocks a relation: the model's
   constraints (`rejected`), predicates (without running a query), business

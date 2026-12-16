@@ -2,7 +2,8 @@
 
 The tasks [Learn halfORM in half an hour](../half-an-hour.md) goes through, one
 line each. `model` is the connection to the database, `Rel` a relation class,
-`rel` an instance of it.
+`rel` an instance of it. Where each goes in an application, and what not to do
+out of habit from another ORM: [Good practices](../good-practices.md).
 
 | Goal | Code |
 |------|------|

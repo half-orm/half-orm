@@ -212,4 +212,4 @@ proxies, check whether you still need the response.
 
 ---
 
-*The testing helpers used here are documented in [Testing](../api/testing.md).*
+*The testing helpers used here are documented in [Testing](../api/testing.md). The habits this essay warns about, and the others an ORM built the other way round teaches, are listed with what to do instead in [Good practices](../good-practices.md).*

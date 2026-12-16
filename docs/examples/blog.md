@@ -290,5 +290,6 @@ This same schema and data are what
 and admin UI for these exact tables — `published`, `comment_type` and the
 author FK already wired up, no extra configuration needed to follow along.
 
+* [Good practices](../good-practices.md): its examples use this schema
 * [Database Exploration with GitLab](gitlab.md)
 * [Instant REST API with halfORM](instant-rest-api/instant-rest-api.md)

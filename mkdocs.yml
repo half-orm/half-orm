@@ -147,6 +147,9 @@ extra:
 nav:
   - Home: index.md
   - Learn in half an hour: half-an-hour.md
+  # Right after the tutorial: the habits a reader brings from other ORMs, which
+  # the tutorial does not stop them from applying.
+  - Good practices: good-practices.md
   # An argument, not reference material: why the design refuses what it refuses.
   # Listed after the tutorial because it answers "why is it like this?", which is
   # a question the reader has only once they have seen it work. Named for the

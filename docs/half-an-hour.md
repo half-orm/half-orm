@@ -582,7 +582,9 @@ with Transaction(blog):
 ## 11. Custom classes and business logic (2 min)
 
 Put methods on your relation classes to encapsulate logic that belongs to a
-predicate:
+predicate. Other ORMs teach to put it elsewhere, in a service layer over
+classes left empty: see [Good practices](good-practices.md#1-no-repository-layer)
+for why not here.
 
 ```python
 from half_orm.relation import singleton
@@ -636,6 +638,9 @@ If `publish` raises, both inserts are rolled back. Nested `@transaction`
 methods use savepoints automatically.
 
 ---
+
+**Before writing an application:** [Good practices](good-practices.md) lists
+the habits other ORMs teach that still run in halfORM, and what to do instead.
 
 **Next:** the [quick reference](api/index.md) sums up this page, one line per
 task; the [API reference](api/relation.md) documents every method in detail.

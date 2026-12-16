@@ -19,6 +19,13 @@ database — is what you read, update, or delete. Why a predicate rather than an
 object mapped to a row is argued in
 [A Relation Is a Predicate, Not an Object](https://half-orm.github.io/half-orm/dev/essays/relation-as-predicate/).
 
+**Coming from another ORM? Read
+[Good practices: habits to leave at the door](https://half-orm.github.io/half-orm/dev/good-practices/)
+first.** The habits of an ORM built the other way round (a service layer,
+rows as objects, checks in Python, mocked models) still run in halfORM, and
+throw away what it offers. One page, thirteen habits, what to do instead:
+point your contributors and your coding assistant to it.
+
 ## Key features
 
 - **Database-first** — the schema lives in PostgreSQL, not in Python classes.
@@ -99,6 +106,8 @@ Author(id=alice['id']).ho_delete()
 ## Documentation
 
 - [Learn halfORM in half an hour](https://half-orm.github.io/half-orm/dev/half-an-hour/)
+- [Good practices](https://half-orm.github.io/half-orm/dev/good-practices/) — habits
+  to leave at the door, coming from another ORM
 - [API Reference](https://half-orm.github.io/half-orm/dev/api/)
 - [Why database-first](https://half-orm.github.io/half-orm/dev/essays/) — the argument
   behind the design, in six essays

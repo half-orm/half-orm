@@ -742,6 +742,7 @@ Understanding these concepts will make all other halfORM features more intuitive
 !!! tip "Next Steps"
     Now that you understand the fundamentals, explore:
     
+    - **[Good practices](good-practices.md)** - The habits from other ORMs to leave at the door
     - **[Relation API](api/relation.md)** - Filtering, set operations and query patterns
     - **[FKey API](api/fkey.md)** - Relationship navigation
     - **[Model API](api/model.md)** - Custom classes and business logic

@@ -17,6 +17,13 @@ database — is what you read, update, or delete. Why a predicate rather than an
 object mapped to a row is argued in
 [A Relation Is a Predicate, Not an Object](essays/relation-as-predicate.md).
 
+!!! tip "Coming from another ORM? Read this first"
+    [Good practices: habits to leave at the door](good-practices.md). The
+    habits of an ORM built the other way round (a service layer, rows as
+    objects, checks in Python, mocked models) still run in halfORM, and throw
+    away what it offers. One page, thirteen habits, what to do instead: point
+    your contributors and your coding assistant to it.
+
 <!--
   Filled in by hooks/security_notice.py, from the advisory page for the line
   being built, and removed when that line has no advisory. Nothing here needs
@@ -78,6 +85,7 @@ Author(id=alice['id']).ho_assert_is_singleton().ho_delete()
 ## Learn more
 
 - [Learn halfORM in half an hour](half-an-hour.md) — everything you need, in order
+- [Good practices](good-practices.md) — habits to leave at the door, coming from another ORM
 - [Why database-first](essays/index.md) — the argument behind the design, in six essays
 - [API Reference](api/relation.md) — every method in detail
 - [Breaking changes](breaking-changes.md) — what each release requires you to change, and what to do coming from 0.x
