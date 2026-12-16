@@ -1,0 +1,37 @@
+# halfORM
+
+> halfORM is a database-first ORM for PostgreSQL. The schema lives in the database, never in Python; halfORM introspects it at run time. A `Relation` object is a predicate, the set of rows that satisfy it, not an object mapped to a row: set operators compose predicates, foreign key navigation builds joins, and nothing runs until an executor (`ho_select`, `ho_insert`, `ho_update`, `ho_delete`, ...) is called.
+
+Read the good practices first. The habits of ORMs built the other way round (a service layer over empty relation classes, loops over ids, reading rows to update them, checks in Python of what the database guarantees, `None` for NULL, mocked relations) still run in halfORM, and throw away what it offers.
+
+## Start here
+
+- [Good practices](https://half-orm.github.io/half-orm/latest/good-practices/): the habits to leave at the door, one line each, then what to do instead and why
+- [Learn halfORM in half an hour](https://half-orm.github.io/half-orm/latest/half-an-hour/): the tutorial, every feature in order
+- [Quick reference](https://half-orm.github.io/half-orm/latest/api/): one line per task
+
+## Concepts
+
+- [Fundamentals](https://half-orm.github.io/half-orm/latest/fundamentals/): the predicate model, builders and executors, None and NULL, singletons, views and functions
+- [Why database-first](https://half-orm.github.io/half-orm/latest/essays/): six essays on the design and what it refuses (no session, navigation as a join, no repository layer)
+
+## Guides
+
+- [Testing a halfORM project](https://half-orm.github.io/half-orm/latest/guides/testing/): four levels, none of which mocks a relation; rollback, rejected
+- [Error handling](https://half-orm.github.io/half-orm/latest/guides/error-handling/): constraint violations, and translating them in business code
+
+## API reference
+
+- [Model](https://half-orm.github.io/half-orm/latest/api/model/): connection, relation classes, raw SQL and functions
+- [Relation](https://half-orm.github.io/half-orm/latest/api/relation/): predicates and executors, sync and async
+- [Field](https://half-orm.github.io/half-orm/latest/api/field/): comparators and values
+- [FKey](https://half-orm.github.io/half-orm/latest/api/fkey/): foreign key navigation
+- [Transaction](https://half-orm.github.io/half-orm/latest/api/transaction/): transactions, savepoints, after_commit
+- [Testing](https://half-orm.github.io/half-orm/latest/api/testing/): predicate assertions, rollback, rejected
+
+## Optional
+
+- [Simple Blog](https://half-orm.github.io/half-orm/latest/examples/blog/): a complete example
+- [Breaking changes](https://half-orm.github.io/half-orm/latest/breaking-changes/): what each release requires you to change
+- [What halfORM defends](https://half-orm.github.io/half-orm/latest/security-model/): what it checks for you, and what your application must handle
+- [half-orm-dev](https://half-orm.github.io/half-orm-dev/): the development workflow, SQL patches, generated packages

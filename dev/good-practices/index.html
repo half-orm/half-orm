@@ -1955,26 +1955,35 @@ give wrong results without any error.</p>
 <p>This page lists them, one per section: the habit, why one has it, what to
 do here, and where the reference documentation develops it. It is short on
 purpose. Point your contributors to it, and the instructions of your coding
-assistant (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, …): an assistant has the same habits,
-learned from the same code.</p>
+assistant: an assistant has the same habits, learned from the same code.</p>
 <p>The examples use the <a href="../examples/blog/">Simple Blog</a> schema: <code>actor.user</code>,
 <code>blog.post</code>, <code>blog.comment</code>, <code>blog.comment_type</code>.</p>
 <h2 id="in-short">In short<a class="headerlink" href="#in-short" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Put queries on the relation class they describe, not in a service layer.</li>
-<li>Write your business code in the relation classes; they are not plumbing.</li>
-<li>A relation is a set: write methods for any set, navigate instead of looping.</li>
-<li>Write by predicate; don't read rows to update or delete them one by one.</li>
-<li>Let the database refuse; translate the refusal, don't check beforehand.</li>
-<li>A rule about the data goes in the schema, and is tested there.</li>
-<li>Nothing is implicit: group writes with <code>@transaction</code>.</li>
-<li>Side effects wait for the COMMIT: <code>after_commit</code>.</li>
-<li><code>None</code> means "not provided"; SQL NULL is written <code>NULL</code>.</li>
-<li>Don't mock relations: test the predicate, or run it on a real database.</li>
-<li>Aggregates and complex queries go in a view or a function.</li>
-<li>Name the foreign keys you use (<code>Fkeys</code>, <code>fk_</code> / <code>rfk_</code>).</li>
-<li>The schema changes in SQL, never from Python.</li>
-</ol>
+<p>The thirteen habits, one line each. The block is ready to paste into the
+instructions your coding assistant reads in your project (<code>AGENTS.md</code>, the
+common convention, or <code>CLAUDE.md</code> for Claude Code): these files are loaded
+at the start of every session, while a link is followed only when the
+assistant thinks of it, if it can. The link gives it the reasons and the
+examples.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>This project uses halfORM. Follow its good practices:
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>https://half-orm.github.io/half-orm/latest/good-practices/
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">1.</span> Put queries on the relation class they describe, not in a service layer.
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">2.</span> Write your business code in the relation classes; they are not plumbing.
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">3.</span> A relation is a set: write methods for any set, navigate instead of looping.
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">4.</span> Write by predicate; don't read rows to update or delete them one by one.
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">5.</span> Let the database refuse; translate the refusal, don't check beforehand.
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">6.</span> A rule about the data goes in the schema, and is tested there.
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">7.</span> Nothing is implicit: group writes with <span class="sb">`@transaction`</span>.
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">8.</span> Side effects wait for the COMMIT: <span class="sb">`after_commit`</span>.
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">9.</span> <span class="sb">`None`</span> means "not provided"; SQL NULL is written <span class="sb">`NULL`</span>.
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">10.</span> Don't mock relations: test the predicate, or run it on a real database.
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">11.</span> Aggregates and complex queries go in a view or a function.
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">12.</span> Name the foreign keys you use (<span class="sb">`Fkeys`</span>, <span class="sb">`fk_`</span> / <span class="sb">`rfk_`</span>).
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">13.</span> The schema changes in SQL, never from Python.
+</code></pre></div>
+<p>For tools that read documentation sites, this one has an index at
+<a href="https://half-orm.github.io/half-orm/latest/llms.txt"><code>llms.txt</code></a>.</p>
 <h2 id="1-no-repository-layer">1. No repository layer<a class="headerlink" href="#1-no-repository-layer" title="Permanent link">&para;</a></h2>
 <p><strong>The habit.</strong> Queries go in a <code>PostService</code> or a <code>PostRepository</code>, and the
 model classes stay thin. In a classical ORM, that is the right call: an
@@ -1984,10 +1993,10 @@ whether it is attached, loaded, expired.</p>
 kind to be wrong about. A query that describes posts is a method of <code>Post</code>;
 one that needs comments delegates to <code>Comment</code>. No join condition is
 written, and each class only knows its neighbours.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">reviews</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">        </span><span class="sd">"""The reviews of these posts."""</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">(</span><span class="n">comment_type</span><span class="o">=</span><span class="s1">'review'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">reviews</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="sd">"""The reviews of these posts."""</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">(</span><span class="n">comment_type</span><span class="o">=</span><span class="s1">'review'</span><span class="p">)</span>
 </code></pre></div>
 <p>See <a href="../essays/predicate-locality/">Delete Your Repository Layer</a>.</p>
 <h2 id="2-the-relation-classes-are-where-your-code-goes">2. The relation classes are where your code goes<a class="headerlink" href="#2-the-relation-classes-are-where-your-code-goes" title="Permanent link">&para;</a></h2>
@@ -2007,14 +2016,14 @@ time; write methods that take a <code>post_id</code>.</p>
 <code>Post(id=x)</code> a set of at most one. A method on <code>Post</code> works on whatever set
 <code>self</code> is, one post or all of them, and navigation builds one query with
 joins:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># ✗ one query per post</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">for</span> <span class="n">post</span> <span class="ow">in</span> <span class="n">Post</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">ho_select</span><span class="p">(</span><span class="s1">'id'</span><span class="p">):</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">for</span> <span class="n">comment</span> <span class="ow">in</span> <span class="n">Comment</span><span class="p">(</span><span class="n">post_id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">])</span><span class="o">.</span><span class="n">ho_select</span><span class="p">():</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="o">...</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># ✓ one query</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">for</span> <span class="n">comment</span> <span class="ow">in</span> <span class="n">Post</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">()</span><span class="o">.</span><span class="n">ho_select</span><span class="p">():</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="o">...</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ✗ one query per post</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">for</span> <span class="n">post</span> <span class="ow">in</span> <span class="n">Post</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">ho_select</span><span class="p">(</span><span class="s1">'id'</span><span class="p">):</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">for</span> <span class="n">comment</span> <span class="ow">in</span> <span class="n">Comment</span><span class="p">(</span><span class="n">post_id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">])</span><span class="o">.</span><span class="n">ho_select</span><span class="p">():</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="o">...</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># ✓ one query</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">for</span> <span class="n">comment</span> <span class="ow">in</span> <span class="n">Post</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">()</span><span class="o">.</span><span class="n">ho_select</span><span class="p">():</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="o">...</span>
 </code></pre></div>
 <p>When a method needs exactly one row, say so with
 <a href="../api/relation/#half_orm.relation.singleton"><code>@singleton</code></a>: checked on the
@@ -2025,12 +2034,12 @@ Problem</a>.</p>
 <p><strong>The habit.</strong> Load the rows, change them, save them back.</p>
 <p><strong>Here.</strong> There is nothing to load and nothing to save: <code>ho_update</code> and
 <code>ho_delete</code> apply to the set the predicate denotes, in one statement.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># ✗ one UPDATE per row, after a SELECT</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">for</span> <span class="n">post</span> <span class="ow">in</span> <span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="n">author_id</span><span class="p">)</span><span class="o">.</span><span class="n">ho_select</span><span class="p">(</span><span class="s1">'id'</span><span class="p">):</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">Post</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">])</span><span class="o">.</span><span class="n">ho_update</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># ✓ one UPDATE</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="n">author_id</span><span class="p">)</span><span class="o">.</span><span class="n">ho_update</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># ✗ one UPDATE per row, after a SELECT</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">for</span> <span class="n">post</span> <span class="ow">in</span> <span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="n">author_id</span><span class="p">)</span><span class="o">.</span><span class="n">ho_select</span><span class="p">(</span><span class="s1">'id'</span><span class="p">):</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">Post</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">])</span><span class="o">.</span><span class="n">ho_update</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># ✓ one UPDATE</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="n">author_id</span><span class="p">)</span><span class="o">.</span><span class="n">ho_update</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <p>An unconstrained <code>Post()</code> refuses to update or delete the whole table
 unless you pass <code>update_all=True</code> / <code>delete_all=True</code>.</p>
@@ -2041,19 +2050,19 @@ insert.</p>
 can take the e-mail between the check and the insert. Insert, and translate
 the refusal into what it means for your caller, in a method decorated with
 <code>@transaction</code> so that the refusal leaves an enclosing transaction usable:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.relation</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">violated_constraint</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'actor.user'</span><span class="p">)):</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="nd">@transaction</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="k">except</span> <span class="n">psycopg</span><span class="o">.</span><span class="n">IntegrityError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>            <span class="k">if</span> <span class="n">violated_constraint</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s1">'unique'</span><span class="p">,</span> <span class="s1">'user_email_key'</span><span class="p">):</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>                <span class="k">raise</span> <span class="n">EmailAlreadyUsed</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>            <span class="k">raise</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.relation</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">violated_constraint</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'actor.user'</span><span class="p">)):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nd">@transaction</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="k">except</span> <span class="n">psycopg</span><span class="o">.</span><span class="n">IntegrityError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>            <span class="k">if</span> <span class="n">violated_constraint</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s1">'unique'</span><span class="p">,</span> <span class="s1">'user_email_key'</span><span class="p">):</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>                <span class="k">raise</span> <span class="n">EmailAlreadyUsed</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>            <span class="k">raise</span>
 </code></pre></div>
 <p>See <a href="../guides/error-handling/#constraint-violations">Error Handling</a>.</p>
 <h2 id="6-rules-about-the-data-belong-to-the-schema">6. Rules about the data belong to the schema<a class="headerlink" href="#6-rules-about-the-data-belong-to-the-schema" title="Permanent link">&para;</a></h2>
@@ -2063,10 +2072,10 @@ after the start, the type one of three values.</p>
 to a lookup table, <code>EXCLUDE</code>): every client of the database obeys it, and
 the code no longer checks it. Name the constraint, test it when you write
 it, without business code:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">rejected</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">with</span> <span class="n">rejected</span><span class="p">(</span><span class="n">blog</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">'not_null'</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s1">'title'</span><span class="p">):</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">Post</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s1">'No title'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">rejected</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">with</span> <span class="n">rejected</span><span class="p">(</span><span class="n">blog</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">'not_null'</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s1">'title'</span><span class="p">):</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">Post</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s1">'No title'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
 </code></pre></div>
 <p>What depends on the configuration of an instance, not on the model, stays
 in the code. See <a href="../guides/testing/#level-0-the-model">Testing, level 0</a>.</p>
@@ -2077,13 +2086,13 @@ a <code>flush</code> or <code>commit</code> happens somewhere at the end.</p>
 <code>ho_insert</code>, <code>ho_update</code>, <code>ho_delete</code> commits on its own. Writes that must
 succeed or fail together go in one method decorated with <code>@transaction</code>
 (or a <code>with Transaction(model):</code> block); nested ones become savepoints.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'actor.user'</span><span class="p">)):</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="nd">@singleton</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="nd">@transaction</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="n">post</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfk_posts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="n">content</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">(</span><span class="n">post_id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">content</span><span class="o">=</span><span class="s1">'First!'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="k">return</span> <span class="n">post</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'actor.user'</span><span class="p">)):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nd">@singleton</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="nd">@transaction</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="n">post</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfk_posts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="n">content</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">(</span><span class="n">post_id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">content</span><span class="o">=</span><span class="s1">'First!'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="k">return</span> <span class="n">post</span>
 </code></pre></div>
 <p>See <a href="../half-an-hour/#10-transactions-5-min">Transactions</a>.</p>
 <h2 id="8-side-effects-wait-for-the-commit">8. Side effects wait for the COMMIT<a class="headerlink" href="#8-side-effects-wait-for-the-commit" title="Permanent link">&para;</a></h2>
@@ -2093,8 +2102,8 @@ right after the insert.</p>
 a rollback takes it back, and the e-mail is already gone. Register the side
 effect with <code>after_commit</code>; it runs once the outermost transaction has
 committed, and never if it rolls back.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">Transaction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ho_model</span><span class="p">)</span><span class="o">.</span><span class="n">after_commit</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">lambda</span><span class="p">:</span> <span class="n">notifier</span><span class="o">.</span><span class="n">post_published</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">Transaction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ho_model</span><span class="p">)</span><span class="o">.</span><span class="n">after_commit</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="k">lambda</span><span class="p">:</span> <span class="n">notifier</span><span class="o">.</span><span class="n">post_published</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]))</span>
 </code></pre></div>
 <p>See <a href="../api/transaction/#work-that-must-wait-for-the-commit">Transaction</a>.</p>
 <h2 id="9-none-is-not-null">9. <code>None</code> is not NULL<a class="headerlink" href="#9-none-is-not-null" title="Permanent link">&para;</a></h2>
@@ -2103,10 +2112,10 @@ writing back the <code>None</code> you read clears the column.</p>
 <p><strong>Here.</strong> <code>None</code> means "not provided", in every method: no filter in a
 predicate, the column left out by <code>ho_insert</code> (its <code>DEFAULT</code> applies), the
 column left unchanged by <code>ho_update</code>. SQL NULL is written <code>NULL</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.null</span><span class="w"> </span><span class="kn">import</span> <span class="n">NULL</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>   <span class="c1"># every post: author_id is not filtered</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="n">NULL</span><span class="p">)</span>   <span class="c1"># posts without an author</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.null</span><span class="w"> </span><span class="kn">import</span> <span class="n">NULL</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>   <span class="c1"># every post: author_id is not filtered</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="n">NULL</span><span class="p">)</span>   <span class="c1"># posts without an author</span>
 </code></pre></div>
 <p>What <code>ho_select</code> returns as <code>None</code> is a NULL; writing it back, or a JSON
 <code>null</code>, clears nothing. See <a href="../fundamentals/#null-vs-none-a-crucial-distinction">NULL vs
@@ -2126,9 +2135,9 @@ into the code wherever it is needed.</p>
 <p><strong>Here.</strong> halfORM has no <code>GROUP BY</code>. A view is a relation like any other,
 which every client of the database shares; a function is called from the
 relation class it is about, through <code>ho_model</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">trending</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">days</span><span class="p">):</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ho_model</span><span class="o">.</span><span class="n">execute_function</span><span class="p">(</span><span class="s1">'blog.get_trending_posts'</span><span class="p">,</span> <span class="n">days</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">trending</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">days</span><span class="p">):</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ho_model</span><span class="o">.</span><span class="n">execute_function</span><span class="p">(</span><span class="s1">'blog.get_trending_posts'</span><span class="p">,</span> <span class="n">days</span><span class="p">)</span>
 </code></pre></div>
 <p>See <a href="../fundamentals/#when-to-use-sql-views">When to use SQL views</a> and
 <a href="../essays/comparison/#where-halform-loses-scalar-aggregation">Where halfORM loses</a>.</p>
@@ -2139,11 +2148,11 @@ relation class it is about, through <code>ho_model</code>:</p>
 foreign key followed from the relation that holds it and <code>rfk_</code> the other
 way, plural when it leads to many rows. <code>print(Post())</code> gives the template
 to paste.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">Fkeys</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="s1">'fk_author'</span><span class="p">:</span>    <span class="s1">'post_author_id_fkey'</span><span class="p">,</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="s1">'rfk_comments'</span><span class="p">:</span> <span class="s1">'_reverse_fkey_blog_demo_blog_comment_post_id'</span><span class="p">,</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">Fkeys</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="s1">'fk_author'</span><span class="p">:</span>    <span class="s1">'post_author_id_fkey'</span><span class="p">,</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        <span class="s1">'rfk_comments'</span><span class="p">:</span> <span class="s1">'_reverse_fkey_blog_demo_blog_comment_post_id'</span><span class="p">,</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="p">}</span>
 </code></pre></div>
 <p>See <a href="../half-an-hour/#naming-fk-attributes">Naming FK attributes</a>.</p>
 <h2 id="13-the-schema-changes-in-sql">13. The schema changes in SQL<a class="headerlink" href="#13-the-schema-changes-in-sql" title="Permanent link">&para;</a></h2>
@@ -2175,7 +2184,7 @@ See <a href="../essays/git-is-the-migration-tool/">Git Is the Migration Tool</a>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 16:00:21 UTC">December 16, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 17:02:27 UTC">December 16, 2026</span>
   </span>
 
     
