@@ -15,6 +15,10 @@
         <link rel="canonical" href="https://half-orm.github.io/half-orm/dev/guides/testing/">
       
       
+        <link rel="prev" href="../../essays/git-is-the-migration-tool/">
+      
+      
+        <link rel="next" href="../error-handling/">
       
       
         
@@ -25,7 +29,7 @@
     
     
       
-        <title>Testing - halfORM Documentation</title>
+        <title>Testing a halfORM project - halfORM Documentation</title>
       
     
     
@@ -80,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#testing" class="md-skip">
+        <a href="#testing-a-halform-project" class="md-skip">
           Skip to content
         </a>
       
@@ -136,7 +140,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Testing
+              Testing a halfORM project
             
           </span>
         </div>
@@ -293,6 +297,28 @@
   
   
   Why database-first
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Guides
 
         </a>
       </li>
@@ -763,6 +789,339 @@
       
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing a halfORM project
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing a halfORM project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setting-up-a-transaction-rolled-back-per-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting up: a transaction rolled back per test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-0-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 0: the model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-1-predicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 1: predicates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-2-business-methods-that-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 2: business methods that write
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-3-external-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 3: external services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-rolled-back-test-does-not-see" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a rolled-back test does not see
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-looking-at-a-predicate-with-ho_where_display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix: looking at a predicate with ho_where_display()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix: looking at a predicate with ho_where_display()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#return-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simple-field-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simple field constraint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#composite-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Composite constraint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fk-join-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FK join constraint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No constraint
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-ho_where_display-in-unit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using ho_where_display() in unit tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../error-handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
   
   
     
@@ -779,10 +1138,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -800,8 +1159,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1034,10 +1393,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1055,8 +1414,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1148,10 +1507,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -1169,8 +1528,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1263,10 +1622,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -1284,8 +1643,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1385,15 +1744,81 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#inspecting-query-construction-with-ho_where_display" class="md-nav__link">
+  <a href="#setting-up-a-transaction-rolled-back-per-test" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Inspecting query construction with ho_where_display()
+        Setting up: a transaction rolled back per test
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Inspecting query construction with ho_where_display()">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-0-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 0: the model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-1-predicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 1: predicates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-2-business-methods-that-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 2: business methods that write
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#level-3-external-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Level 3: external services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-rolled-back-test-does-not-see" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a rolled-back test does not see
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-looking-at-a-predicate-with-ho_where_display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix: looking at a predicate with ho_where_display()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix: looking at a predicate with ho_where_display()">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1504,13 +1929,305 @@
   
 
 
-<h1 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h1>
-<h2 id="inspecting-query-construction-with-ho_where_display">Inspecting query construction with <code>ho_where_display()</code><a class="headerlink" href="#inspecting-query-construction-with-ho_where_display" title="Permanent link">&para;</a></h2>
+<h1 id="testing-a-halform-project">Testing a halfORM project<a class="headerlink" href="#testing-a-halform-project" title="Permanent link">&para;</a></h1>
+<p>A halfORM project is developed from its SQL model: the schema says what the
+data is and which rows the database accepts, the relation classes hold the
+business code. Its tests fall into four levels, and none of them replaces a
+relation with a mock:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What is tested</th>
+<th>Database</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. The model</td>
+<td>the constraints: a row that breaks one is refused</td>
+<td>yes, rolled back</td>
+<td><code>rejected</code>, <code>rollback</code></td>
+</tr>
+<tr>
+<td>1. Predicates</td>
+<td>what a method selects</td>
+<td>connected, no query run</td>
+<td><code>assertConstraintsMatch</code>, …</td>
+</tr>
+<tr>
+<td>2. Business methods that write</td>
+<td>what they insert, update, delete, and how they translate a refusal</td>
+<td>yes, rolled back</td>
+<td><code>rollback</code></td>
+</tr>
+<tr>
+<td>3. External services</td>
+<td>that they are called, and when</td>
+<td>only through levels 1–2</td>
+<td>a fake, passed as a parameter</td>
+</tr>
+</tbody>
+</table>
+<p>Mocking a relation class gives tests that describe <em>how</em> the code calls the
+ORM, not what it does: they break as soon as a method composes its predicate
+differently, and pass when the query is wrong. A relation is a predicate
+(see <a href="../../essays/relation-as-predicate/">A Relation Is a Predicate</a>): either
+look at the predicate, or run it.</p>
+<p>The examples use the <a href="../../examples/blog/">Simple Blog</a> schema and its
+classes, with three business methods added below. Each example on this page
+is run as written against that schema.</p>
+<h2 id="setting-up-a-transaction-rolled-back-per-test">Setting up: a transaction rolled back per test<a class="headerlink" href="#setting-up-a-transaction-rolled-back-per-test" title="Permanent link">&para;</a></h2>
+<p>Tests that write need a clean database. Rather than creating rows in
+fixtures and deleting them afterwards, in foreign-key order, run each test
+in a transaction that is rolled back at the end:
+<a href="../../api/testing/#with-a-database"><code>rollback</code></a> does that, whether the test
+passes, fails or raises. halfORM does not depend on pytest; the fixture is
+yours to write:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># conftest.py</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">rollback</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">blog_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">blog</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">tx</span><span class="p">():</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">with</span> <span class="n">rollback</span><span class="p">(</span><span class="n">blog</span><span class="p">)</span> <span class="k">as</span> <span class="n">tx</span><span class="p">:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="k">yield</span> <span class="n">tx</span>
+</code></pre></div>
+<p>With <code>unittest</code>, enter it in <code>setUp</code> (Python 3.11+):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">unittest</span><span class="w"> </span><span class="kn">import</span> <span class="n">IsolatedAsyncioTestCase</span><span class="p">,</span> <span class="n">TestCase</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">arollback</span><span class="p">,</span> <span class="n">rollback</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestPublish</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">tx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">enterContext</span><span class="p">(</span><span class="n">rollback</span><span class="p">(</span><span class="n">blog</span><span class="p">))</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestPublishAsync</span><span class="p">(</span><span class="n">IsolatedAsyncioTestCase</span><span class="p">):</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">asyncSetUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="k">await</span> <span class="n">blog</span><span class="o">.</span><span class="n">aconnect</span><span class="p">()</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">tx</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">enterAsyncContext</span><span class="p">(</span><span class="n">arollback</span><span class="p">(</span><span class="n">blog</span><span class="p">))</span>
+</code></pre></div>
+<p>The transactions of the code under test (<code>@transaction</code>, <code>with
+Transaction(...)</code>) become savepoints of the test's transaction. What that
+changes is listed in <a href="#what-a-rolled-back-test-does-not-see">What a rolled-back test does not
+see</a>.</p>
+<h2 id="level-0-the-model">Level 0: the model<a class="headerlink" href="#level-0-the-model" title="Permanent link">&para;</a></h2>
+<p>The schema says everything about the expected behaviour of the database:
+<code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, foreign keys and their <code>ON DELETE</code>, defaults,
+triggers. Test it when you write it, in the same change as the SQL, without
+any business code: a row that breaks a rule is refused, a valid row goes
+through.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">rejected</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">blog_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">Comment</span><span class="p">,</span> <span class="n">Post</span><span class="p">,</span> <span class="n">User</span><span class="p">,</span> <span class="n">blog</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">alice</span><span class="p">():</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="s2">"Alice, inserted in the test's transaction."</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">return</span> <span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Alice'</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_an_email_belongs_to_one_user</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">alice</span><span class="p">()</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">with</span> <span class="n">rejected</span><span class="p">(</span><span class="n">blog</span><span class="p">,</span> <span class="n">constraint</span><span class="o">=</span><span class="s1">'user_email_key'</span><span class="p">):</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Alice again'</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_a_post_has_a_title</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">with</span> <span class="n">rejected</span><span class="p">(</span><span class="n">blog</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">'not_null'</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s1">'title'</span><span class="p">):</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="n">Post</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s1">'No title'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_a_comment_has_a_known_type</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">with</span> <span class="n">rejected</span><span class="p">(</span><span class="n">blog</span><span class="p">,</span> <span class="n">constraint</span><span class="o">=</span><span class="s1">'comment_comment_type_fkey'</span><span class="p">):</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="n">Comment</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s1">'Meh.'</span><span class="p">,</span> <span class="n">comment_type</span><span class="o">=</span><span class="s1">'rant'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_a_valid_post_goes_through</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>    <span class="n">Post</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Hello'</span><span class="p">,</span> <span class="n">author_id</span><span class="o">=</span><span class="n">alice</span><span class="p">()[</span><span class="s1">'id'</span><span class="p">])</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_deleting_a_user_deletes_their_posts</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="n">author_id</span> <span class="o">=</span> <span class="n">alice</span><span class="p">()[</span><span class="s1">'id'</span><span class="p">]</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="n">Post</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Hello'</span><span class="p">,</span> <span class="n">author_id</span><span class="o">=</span><span class="n">author_id</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    <span class="n">User</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">author_id</span><span class="p">)</span><span class="o">.</span><span class="n">ho_delete</span><span class="p">()</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="k">assert</span> <span class="n">Post</span><span class="p">(</span><span class="n">author_id</span><span class="o">=</span><span class="n">author_id</span><span class="p">)</span><span class="o">.</span><span class="n">ho_is_empty</span><span class="p">()</span>
+</code></pre></div>
+<p><a href="../../api/testing/#with-a-database"><code>rejected</code></a> names the constraint
+expected to refuse the block (<code>constraint=</code>), its kind (<code>unique</code>,
+<code>foreign_key</code>, <code>not_null</code>, <code>check</code>, <code>exclusion</code>), or, for <code>NOT NULL</code>, which
+PostgreSQL leaves unnamed, the column. It fails when the block goes through,
+and when another constraint refuses it, with both names:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>AssertionError: rejected by comment_post_id_fkey (foreign_key), expected constraint='comment_comment_type_fkey'
+</code></pre></div>
+<p>The block runs in a savepoint, undone in every case, so the test goes on
+after the refusal. Deferred constraints (<code>DEFERRABLE INITIALLY DEFERRED</code>),
+normally checked at the COMMIT, are checked at the end of the block.</p>
+<p>Naming your constraints (<code>CONSTRAINT post_title_not_blank CHECK (...)</code>)
+makes these tests read like the rule they check, and makes the refusal
+easy to translate in the business code. A rule that depends on the
+configuration of an instance rather than on the model stays in the code,
+and is tested there.</p>
+<h2 id="level-1-predicates">Level 1: predicates<a class="headerlink" href="#level-1-predicates" title="Permanent link">&para;</a></h2>
+<p>A method that selects (rights, filters, navigation through <code>Fkeys</code>) returns
+a predicate. Test the predicate: no query is run, no data is needed, only a
+model connected to a database with the schema.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Post</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'blog.post'</span><span class="p">)):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">Fkeys</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="s1">'rfk_comments'</span><span class="p">:</span> <span class="s1">'_reverse_fkey_blog_demo_blog_comment_post_id'</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="s1">'fk_author'</span><span class="p">:</span>    <span class="s1">'post_author_id_fkey'</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="p">}</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">reviews</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="sd">"""The reviews of these posts."""</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">(</span><span class="n">comment_type</span><span class="o">=</span><span class="s1">'review'</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">assertConstraintsMatch</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_reviews_are_the_comments_of_type_review</span><span class="p">():</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">reviews</span> <span class="o">=</span> <span class="n">Post</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reviews</span><span class="p">()</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reviews</span><span class="p">,</span> <span class="n">Comment</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">assertConstraintsMatch</span><span class="p">(</span><span class="n">reviews</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="s1">'blog.comment'</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>                           <span class="n">field</span><span class="o">=</span><span class="s1">'comment_type'</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s1">'review'</span><span class="p">)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">assertConstraintsMatch</span><span class="p">(</span><span class="n">reviews</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="s1">'blog.post'</span><span class="p">,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>                           <span class="n">field</span><span class="o">=</span><span class="s1">'published'</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>The second assertion is the one a mock cannot make: the constraint of the
+caller (<code>published=True</code>) survives the navigation. <a href="../../essays/predicate-locality/#three-properties-fall-out">Delete Your Repository
+Layer</a> shows how
+these tests follow the delegation chain, one class at a time; the
+assertions are in <a href="../../api/testing/">Testing utilities</a>.</p>
+<h2 id="level-2-business-methods-that-write">Level 2: business methods that write<a class="headerlink" href="#level-2-business-methods-that-write" title="Permanent link">&para;</a></h2>
+<p>A method that writes runs on a real database, in the test's transaction. It
+does not test again what the model guarantees (level 0 did): it tests what
+the method adds, and how it translates a refusal for its caller.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">psycopg</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.relation</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">violated_constraint</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">EmailAlreadyUsed</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="s2">"The e-mail address belongs to another user."</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'actor.user'</span><span class="p">)):</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="o">...</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="nd">@transaction</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">        </span><span class="sd">"""Insert the user; an e-mail already used is EmailAlreadyUsed."""</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>        <span class="k">except</span> <span class="n">psycopg</span><span class="o">.</span><span class="n">IntegrityError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>            <span class="k">if</span> <span class="n">violated_constraint</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s1">'unique'</span><span class="p">,</span> <span class="s1">'user_email_key'</span><span class="p">):</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>                <span class="k">raise</span> <span class="n">EmailAlreadyUsed</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>            <span class="k">raise</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_an_email_already_used_is_reported</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Alice'</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">register</span><span class="p">()</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">EmailAlreadyUsed</span><span class="p">):</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Alice again'</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">register</span><span class="p">()</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="k">assert</span> <span class="n">User</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span>
+</code></pre></div>
+<p><code>@transaction</code> is what lets the test (and any caller inside a transaction)
+go on after the refusal: the failed <code>INSERT</code> aborts the transaction it runs
+in, and only the savepoint of <code>register</code> is rolled back. Without it, the
+last line fails with <code>InFailedSqlTransaction</code>. The method does not check
+first whether the e-mail is free: the database does, without the race
+between the check and the insert. See <a href="../error-handling/#constraint-violations">Error
+Handling</a>.</p>
+<h2 id="level-3-external-services">Level 3: external services<a class="headerlink" href="#level-3-external-services" title="Permanent link">&para;</a></h2>
+<p>What leaves the database (a notification, an HTTP API, another system) is
+the only thing a test fakes. Pass the service as a parameter, rather than
+patching a module, and register the call with <code>after_commit</code>: a
+notification must not announce rows that a rollback takes back.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.relation</span><span class="w"> </span><span class="kn">import</span> <span class="n">singleton</span><span class="p">,</span> <span class="n">transaction</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">half_orm.transaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transaction</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">blog</span><span class="o">.</span><span class="n">get_relation_class</span><span class="p">(</span><span class="s1">'actor.user'</span><span class="p">)):</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="o">...</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="nd">@singleton</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="nd">@transaction</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">content</span><span class="p">,</span> <span class="n">notifier</span><span class="p">):</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">        </span><span class="sd">"""Insert a post and its opening comment; notify once committed."""</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>        <span class="n">post</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfk_posts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="n">content</span><span class="p">,</span> <span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rfk_comments</span><span class="p">(</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>            <span class="n">post_id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">content</span><span class="o">=</span><span class="s1">'First!'</span><span class="p">,</span> <span class="n">comment_type</span><span class="o">=</span><span class="s1">'comment'</span><span class="p">,</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>        <span class="p">)</span><span class="o">.</span><span class="n">ho_insert</span><span class="p">()</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>        <span class="n">Transaction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ho_model</span><span class="p">)</span><span class="o">.</span><span class="n">after_commit</span><span class="p">(</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>            <span class="k">lambda</span><span class="p">:</span> <span class="n">notifier</span><span class="o">.</span><span class="n">post_published</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]))</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>        <span class="k">return</span> <span class="n">post</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FakeNotifier</span><span class="p">:</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">published</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">post_published</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">post_id</span><span class="p">):</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">published</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">post_id</span><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_publish_opens_the_comments</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Alice'</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">register</span><span class="p">()</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="n">alice</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">post</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">,</span> <span class="s1">'First post'</span><span class="p">,</span> <span class="n">FakeNotifier</span><span class="p">())</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">assert</span> <span class="n">Comment</span><span class="p">(</span><span class="n">post_id</span><span class="o">=</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">content</span><span class="o">=</span><span class="s1">'First!'</span><span class="p">)</span><span class="o">.</span><span class="n">ho_count</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_publish_notifies_once_committed</span><span class="p">(</span><span class="n">tx</span><span class="p">):</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="n">notifier</span> <span class="o">=</span> <span class="n">FakeNotifier</span><span class="p">()</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Alice'</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">register</span><span class="p">()</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>    <span class="n">post</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s1">'alice@example.com'</span><span class="p">)</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">,</span> <span class="s1">'First post'</span><span class="p">,</span> <span class="n">notifier</span><span class="p">)</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="k">assert</span> <span class="n">notifier</span><span class="o">.</span><span class="n">published</span> <span class="o">==</span> <span class="p">[]</span>         <span class="c1"># nothing is committed in a test</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">tx</span><span class="o">.</span><span class="n">after_commit</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="n">tx</span><span class="o">.</span><span class="n">after_commit</span><span class="p">[</span><span class="mi">0</span><span class="p">]()</span>                     <span class="c1"># what the COMMIT would have run</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>    <span class="k">assert</span> <span class="n">notifier</span><span class="o">.</span><span class="n">published</span> <span class="o">==</span> <span class="p">[</span><span class="n">post</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]]</span>
+</code></pre></div>
+<p>The first test is level 2 and ignores the notifier; the second checks the
+call, and that it waits for the COMMIT. In production the caller (a route,
+a command) passes the real service.</p>
+<h2 id="what-a-rolled-back-test-does-not-see">What a rolled-back test does not see<a class="headerlink" href="#what-a-rolled-back-test-does-not-see" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The COMMIT of the code under test.</strong> Its transactions are savepoints:
+  an exception still rolls back to the savepoint, as it would roll back the
+  transaction, but nothing is committed. A test cannot check that rows are
+  visible from another connection, and a deferred constraint broken by the
+  code under test is not checked (use <code>rejected</code> for it).</li>
+<li><strong><code>after_commit</code> callbacks</strong> never run; <code>tx.after_commit</code> lists them,
+  still after the block. <code>after_rollback</code> callbacks run at the end, as for
+  any rollback.</li>
+<li><strong>Another connection.</strong> Isolation covers what goes through the model's
+  connection in the test's thread. Code that calls <code>commit()</code> on the
+  connection itself, another thread, or a second <code>Model</code> instance on the
+  same database works outside the test's transaction, and its rows stay.</li>
+<li><strong>An open transaction.</strong> <code>rollback</code> opens the outermost transaction and
+  refuses (<code>RuntimeError</code>) to run inside one, which would decide in its
+  place and could commit.</li>
+<li><strong>Async.</strong> <code>arollback</code> works on the model's async connection. A model has
+  one, which every <code>ho_a*</code> call uses: tasks that the code under test runs
+  concurrently on the same model share the test's transaction.</li>
+</ul>
+<h2 id="appendix-looking-at-a-predicate-with-ho_where_display">Appendix: looking at a predicate with <code>ho_where_display()</code><a class="headerlink" href="#appendix-looking-at-a-predicate-with-ho_where_display" title="Permanent link">&para;</a></h2>
+<p>The examples of this section use the <code>actor.person</code> and <code>blog.post</code> tables
+of halfORM's own test database.</p>
 <p><code>ho_where_display()</code> lets you inspect the JOIN and WHERE clauses built on a <code>Relation</code>
 object without triggering any SQL execution. This is the recommended way to assert that
 the constraints set on an object match expectations.</p>
 <h3 id="return-value">Return value<a class="headerlink" href="#return-value" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">result</span> <span class="o">=</span> <span class="n">relation</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">result</span> <span class="o">=</span> <span class="n">relation</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
 </code></pre></div>
 <p>Returns <code>None</code> if no constraint is set, otherwise a dict:</p>
 <table>
@@ -1541,50 +2258,50 @@ the constraints set on an object match expectations.</p>
 </table>
 <h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
 <h4 id="simple-field-constraint">Simple field constraint<a class="headerlink" href="#simple-field-constraint" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">post</span> <span class="o">=</span> <span class="n">Post</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Easy'</span><span class="p">)</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">result</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'("title" = </span><span class="si">%s</span><span class="s1">::text)'</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'Easy'</span><span class="p">]</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'joins'</span><span class="p">]</span> <span class="o">==</span> <span class="p">[]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">post</span> <span class="o">=</span> <span class="n">Post</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Easy'</span><span class="p">)</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">result</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'("title" = </span><span class="si">%s</span><span class="s1">::text)'</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'Easy'</span><span class="p">]</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'joins'</span><span class="p">]</span> <span class="o">==</span> <span class="p">[]</span>
 </code></pre></div>
 <h4 id="composite-constraint">Composite constraint<a class="headerlink" href="#composite-constraint" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="p">(</span><span class="s1">'ilike'</span><span class="p">,</span> <span class="s1">'la%'</span><span class="p">),</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Gaston'</span><span class="p">)</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">result</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">assert</span> <span class="s1">'("last_name" ilike </span><span class="si">%s</span><span class="s1">'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">assert</span> <span class="s1">'("first_name" = </span><span class="si">%s</span><span class="s1">'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">assert</span> <span class="s1">'la%'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">assert</span> <span class="s1">'Gaston'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="p">(</span><span class="s1">'ilike'</span><span class="p">,</span> <span class="s1">'la%'</span><span class="p">),</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Gaston'</span><span class="p">)</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">result</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">assert</span> <span class="s1">'("last_name" ilike </span><span class="si">%s</span><span class="s1">'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">assert</span> <span class="s1">'("first_name" = </span><span class="si">%s</span><span class="s1">'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">assert</span> <span class="s1">'la%'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">assert</span> <span class="s1">'Gaston'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
 </code></pre></div>
 <h4 id="fk-join-constraint">FK join constraint<a class="headerlink" href="#fk-join-constraint" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="s1">'Lagaffe'</span><span class="p">)</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">posts</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">rfk_posts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Easy'</span><span class="p">)</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">posts</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'joins'</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>          <span class="c1"># one JOIN toward actor.person</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'("title" = </span><span class="si">%s</span><span class="s1">::text)'</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">assert</span> <span class="s1">'Lagaffe'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">assert</span> <span class="s1">'Easy'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># join values appear before where values</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'Lagaffe'</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'Easy'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="s1">'Lagaffe'</span><span class="p">)</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">posts</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">rfk_posts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Easy'</span><span class="p">)</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">posts</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'joins'</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>          <span class="c1"># one JOIN toward actor.person</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'where'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'("title" = </span><span class="si">%s</span><span class="s1">::text)'</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="k">assert</span> <span class="s1">'Lagaffe'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="k">assert</span> <span class="s1">'Easy'</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="c1"># join values appear before where values</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'Lagaffe'</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'Easy'</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="no-constraint">No constraint<a class="headerlink" href="#no-constraint" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">assert</span> <span class="n">Post</span><span class="p">()</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">assert</span> <span class="n">Post</span><span class="p">()</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span>
 </code></pre></div>
 <h3 id="using-ho_where_display-in-unit-tests">Using <code>ho_where_display()</code> in unit tests<a class="headerlink" href="#using-ho_where_display-in-unit-tests" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">unittest</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestQueryConstruction</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_fk_join_is_built</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="s1">'Lagaffe'</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="n">posts</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">rfk_posts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Easy'</span><span class="p">)</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">posts</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'joins'</span><span class="p">]),</span> <span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'Lagaffe'</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">])</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'Easy'</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">unittest</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestQueryConstruction</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_fk_join_is_built</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>        <span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="n">last_name</span><span class="o">=</span><span class="s1">'Lagaffe'</span><span class="p">)</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>        <span class="n">posts</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">rfk_posts</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Easy'</span><span class="p">)</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">posts</span><span class="o">.</span><span class="n">ho_where_display</span><span class="p">()</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'joins'</span><span class="p">]),</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'Lagaffe'</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">])</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'Easy'</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'values'</span><span class="p">])</span>
 </code></pre></div>
 
 
@@ -1608,7 +2325,7 @@ the constraints set on an object match expectations.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 09:57:00 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 15:33:31 UTC">December 16, 2026</span>
   </span>
 
     
@@ -1650,6 +2367,44 @@ the constraints set on an object match expectations.</p>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../essays/git-is-the-migration-tool/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Git Is the Migration Tool">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Git Is the Migration Tool
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../error-handling/" class="md-footer__link md-footer__link--next" aria-label="Next: Error handling">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Error handling
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">
